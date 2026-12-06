@@ -18,7 +18,7 @@
       "width": 860,
       "height": 540,
       "color": "5",
-      "text": "# О чём будем говорить\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Терминология</strong> — AI → ML → DL → LLM → Agents</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Два типа алгоритмов</strong> — жёсткие правила vs вероятность</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Кейс: цена квартиры</strong> — почему if/else здесь не работает</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>4. Демо на yolo.sekachev.ee</strong> — вероятность на живом видео</div></div>"
+      "text": "# О чём будем говорить\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Терминология без лишнего</strong> — ИИ, модели, инструменты и агенты</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Два типа алгоритмов</strong> — традиционный код vs машинное обучение</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Кейс: цена квартиры</strong> — почему if/else здесь не работает</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>4. Демо на yolo.sekachev.ee</strong> — вероятность на живом видео</div></div>"
     },
     {
       "id": "topic_1",
@@ -38,7 +38,7 @@
       "width": 860,
       "height": 580,
       "color": "2",
-      "text": "# Матрёшка понятий: от AI к LLM\n\n<svg viewBox=\"0 0 780 250\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"12\" width=\"470\" height=\"226\" rx=\"18\" fill=\"#1b2133\" stroke=\"#60a5fa\" stroke-width=\"2\"/><text x=\"28\" y=\"40\" fill=\"#93c5fd\" font-size=\"15\" font-weight=\"700\">AI — Искусственный интеллект (вся область)</text><rect x=\"28\" y=\"54\" width=\"434\" height=\"168\" rx=\"14\" fill=\"#212840\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><text x=\"46\" y=\"80\" fill=\"#67e8f9\" font-size=\"14\" font-weight=\"700\">Machine Learning — обучение на данных</text><rect x=\"46\" y=\"94\" width=\"398\" height=\"112\" rx=\"12\" fill=\"#252342\" stroke=\"#a78bfa\" stroke-width=\"1.8\"/><text x=\"64\" y=\"120\" fill=\"#ddd6fe\" font-size=\"14\" font-weight=\"700\">Deep Learning — глубокие нейросети</text><rect x=\"64\" y=\"134\" width=\"362\" height=\"56\" rx=\"10\" fill=\"#17302a\" stroke=\"#34d399\" stroke-width=\"1.8\"/><text x=\"245\" y=\"167\" fill=\"#6ee7b7\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">GenAI &amp; LLM (текст, код, медиа)</text><rect x=\"515\" y=\"36\" width=\"255\" height=\"178\" rx=\"16\" fill=\"#2c1f3b\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"642\" y=\"74\" fill=\"#f3e8ff\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">AI Agent</text><text x=\"642\" y=\"108\" fill=\"#cbd5e1\" font-size=\"13\" text-anchor=\"middle\">LLM + Инструкции</text><text x=\"642\" y=\"132\" fill=\"#cbd5e1\" font-size=\"13\" text-anchor=\"middle\">+ Инструменты (API, файлы)</text><text x=\"642\" y=\"156\" fill=\"#cbd5e1\" font-size=\"13\" text-anchor=\"middle\">+ Цикл действий</text><text x=\"642\" y=\"190\" fill=\"#fbbf24\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\">Не просто чат, а исполнитель</text></svg>\n\n- **Главное:** LLM отвечает на вопрос, а **агент** выполняет задачу шаг за шагом."
+      "text": "# ИИ — общий зонтик. Внутри 3 понятия\n\n**ИИ (AI)** — общее название всех механизмов, построенных на машинном обучении.\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>1. Модель</strong> — «заархивированные знания» (GPT, Claude, Gemini, YOLO); сама по себе «без рук»</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>2. Инструмент / приложение</strong> — программа вокруг модели (ChatGPT, NotebookLM, <code>yolo.sekachev.ee</code>)</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>3. Агент</strong> — модель + цель + инструменты (файлы, API, БД) + цикл действий до результата</div></div>"
     },
     {
       "id": "topic_1_child_02",
@@ -48,7 +48,7 @@
       "width": 860,
       "height": 580,
       "color": "2",
-      "text": "# Чат-бот vs ИИ-агент\n\n```text\nЧАТ   : Запрос -> [LLM] -> Текст (дальше всё делает человек)\nАГЕНТ : Цель   -> [LLM <-> Файлы / API / БД] -> Готовый факт\n```\n\n<details><summary>Вопрос группе: когда хватает чата, а когда нужен агент?</summary><p style=\"margin-top:8px;color:#6ee7b7;\">Чат хорош для разового совета или черновика текста. Агент нужен там, где надо зайти в базу, проверить файлы, вызвать сервис и довести процесс до результата.</p></details>"
+      "text": "# Простая аналогия: автомобиль\n\n```text\nМодель     = Двигатель   (знания и мощь, но без руля)\nИнструмент = Автомобиль  (интерфейс: ChatGPT, Claude.ai)\nАгент      = Автопилот   (сам строит путь и доезжает)\n```\n\n<details><summary>Вопрос группе: ChatGPT — это модель, инструмент или агент?</summary><p style=\"margin-top:8px;color:#6ee7b7;\">ChatGPT — это <strong>инструмент (приложение)</strong>. Внутри работает <strong>модель</strong> GPT. Когда он сам ищет в сети, запускает код и проверяет результат в цикле — он действует как <strong>агент</strong>.</p></details>"
     },
     {
       "id": "topic_2",
@@ -68,22 +68,12 @@
       "width": 860,
       "height": 580,
       "color": "3",
-      "text": "# Детерминированные алгоритмы\n\n```text\nВход X -> [Если X > 50 -> X * 1.24] -> 100% тот же ответ\n```\n\n- Работают по **жёстким правилам**, которые заранее написал программист.\n- **Сила:** бухгалтерия, налоги, права доступа, биллинг — полная предсказуемость.\n- **Предел:** рушатся, когда исключений тысячи (живые письма, фото, голос, рынок)."
+      "text": "# Традиционный код vs Машинное обучение\n\n```text\nТРАДИЦИОННЫЙ КОД (детерминированный):\n  Данные + Правила (if/else) -> 100% один и тот же ответ\n\nМАШИННОЕ ОБУЧЕНИЕ (вероятностный):\n  Обучение : Примеры -> закономерности -> Модель\n  Запуск   : Новые данные -> [Модель] -> Вероятность (%)\n```\n\n- **Традиционный код:** жёсткие правила (деньги, права, учёт).\n- **Машинное обучение:** когда правил слишком много (текст, фото, голос)."
     },
     {
       "id": "topic_2_child_02",
       "type": "text",
       "x": 2240,
-      "y": 2310,
-      "width": 860,
-      "height": 580,
-      "color": "3",
-      "text": "# Вероятностные алгоритмы (ML / AI)\n\n```text\nПримеры (тысячи) -> [Модель] -> Ответ + уверенность (87%)\n```\n\n- **Не получают жёстких правил** — сами находят закономерности на примерах.\n- Справляются с неструктурированным миром: текстом, фото, речью, прогнозами.\n- **Особенность:** возможен разброс ответов и ошибки — нужен контроль качества."
-    },
-    {
-      "id": "topic_2_child_03",
-      "type": "text",
-      "x": 3280,
       "y": 2310,
       "width": 860,
       "height": 580,
@@ -137,7 +127,7 @@
       "width": 860,
       "height": 480,
       "color": "5",
-      "text": "# Ключевые takeaways · Часть 2\n\n- **Детерминированный код** отвечает за надёжность, расчёты, права и БД.\n- **Вероятностный ИИ** берёт на себя нечёткие данные: тексты, изображения, прогнозы.\n- **Сильные продукты комбинируют оба слоя**, а не заменяют весь софт нейросетями.\n- **Дальше (Часть 3):** как ML-модели выглядят «под капотом» и из чего они состоят."
+      "text": "# Ключевые takeaways · Часть 2\n\n- **3 разных слоя:** модель *(знания)* ≠ инструмент *(интерфейс)* ≠ агент *(исполнитель)*.\n- **Детерминированный код** отвечает за надёжность, расчёты, права и БД.\n- **Вероятностный ИИ** берёт нечёткие данные: тексты, изображения, прогнозы.\n- **Дальше (Часть 3):** как модели машинного обучения устроены «под капотом»."
     }
   ],
   "edges": [
@@ -150,7 +140,6 @@
     { "id": "e07", "fromNode": "topic_1_child_01", "fromSide": "right", "toNode": "topic_1_child_02", "toSide": "left", "toEnd": "arrow" },
     { "id": "e08", "fromNode": "topic_2", "fromSide": "right", "toNode": "topic_2_child_01", "toSide": "left", "toEnd": "arrow" },
     { "id": "e09", "fromNode": "topic_2_child_01", "fromSide": "right", "toNode": "topic_2_child_02", "toSide": "left", "toEnd": "arrow" },
-    { "id": "e10", "fromNode": "topic_2_child_02", "fromSide": "right", "toNode": "topic_2_child_03", "toSide": "left", "toEnd": "arrow" },
     { "id": "e11", "fromNode": "topic_3", "fromSide": "right", "toNode": "topic_3_child_01", "toSide": "left", "toEnd": "arrow" },
     { "id": "e12", "fromNode": "topic_3_child_01", "fromSide": "right", "toNode": "topic_3_child_02", "toSide": "left", "toEnd": "arrow" },
     { "id": "e13", "fromNode": "topic_3_child_02", "fromSide": "right", "toNode": "topic_3_child_03", "toSide": "left", "toEnd": "arrow" }
