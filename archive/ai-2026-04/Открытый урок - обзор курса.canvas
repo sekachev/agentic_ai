@@ -1,0 +1,20 @@
+{
+	"nodes":[
+		{"id":"open-lesson-title","type":"text","text":"# Открытый урок\n\n## Обзор программы курса AI Business Automation\n\n","x":120,"y":-360,"width":1160,"height":240},
+		{"id":"415b53cfbbcfe67f","type":"link","url":"https://neuro.ee/ru/","x":120,"y":100,"width":1200,"height":880},
+		{"id":"324ae617e041aa37","type":"link","url":"https://www.reddit.com/r/singularity/comments/1vdfa3z/this_scene_from_dont_look_up_is_now_real/","x":140,"y":1560,"width":580,"height":800},
+		{"id":"9bb1412beae5c7ae","type":"file","file":"archive/ai-2026-03/open-lesson-assets/Pasted image 20260810085924.png","x":140,"y":1080,"width":322,"height":400},
+		{"id":"097cef6a88063843","type":"link","url":"https://qwen.ai/blog?id=qwen3.8","x":140,"y":2518,"width":1168,"height":842},
+		{"id":"34681a5bc0dcff39","type":"file","file":"archive/ai-2026-03/open-lesson-assets/photo_3_2026-08-10_08-57-30.jpg","x":140,"y":3440,"width":1168,"height":1100},
+		{"id":"9ee18c0dbad54468","type":"file","file":"archive/ai-2026-03/open-lesson-assets/photo_2_2026-08-10_08-57-30.jpg","x":140,"y":5540,"width":1168,"height":712},
+		{"id":"0ae1eaaf7468ad6f","type":"link","url":"https://artificialanalysis.ai/trends","x":140,"y":4600,"width":1168,"height":861},
+		{"id":"63bb5466e9624a6c","type":"file","file":"archive/ai-2026-03/open-lesson-assets/photo_1_2026-08-10_08-57-30.jpg","x":1600,"y":3640,"width":903,"height":419}
+	],
+	"edges":[
+		{"id":"29219c42dffadbbd","fromNode":"415b53cfbbcfe67f","fromSide":"bottom","toNode":"9bb1412beae5c7ae","toSide":"top"},
+		{"id":"99751c3523daf12c","fromNode":"9bb1412beae5c7ae","fromSide":"bottom","toNode":"324ae617e041aa37","toSide":"top"},
+		{"id":"a5c03eea4db7be70","fromNode":"324ae617e041aa37","fromSide":"bottom","toNode":"097cef6a88063843","toSide":"top"},
+		{"id":"b9ff5dc0997bdab2","fromNode":"097cef6a88063843","fromSide":"bottom","toNode":"34681a5bc0dcff39","toSide":"top"},
+		{"id":"a323920b7e05aa37","fromNode":"open-lesson-title","fromSide":"bottom","toNode":"415b53cfbbcfe67f","toSide":"top"}
+	]
+}

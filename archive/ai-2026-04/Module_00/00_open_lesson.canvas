@@ -1,0 +1,33 @@
+{
+	"nodes":[
+		{"id":"module-01","type":"text","text":"# Module 01\n\n## Введение в AI и современные инструменты\n\n- Что такое современный AI и как устроена экосистема\n- Какие модели и инструменты доступны\n- Как устроен маршрут курса\n\n**Статус:** заготовка 4-го потока","x":120,"y":0,"width":900,"height":360},
+		{"id":"module-02","type":"text","text":"# Module 02\n\n## Большие языковые модели\n\n- Токены, трансформеры и API\n- Возможности и ограничения моделей\n- Выбор модели под задачу\n\n**Статус:** заготовка 4-го потока","x":120,"y":450,"width":900,"height":360},
+		{"id":"module-03","type":"text","text":"# Module 03\n\n## Практическая разработка AI-приложений\n\n- Переход от идеи к прототипу\n- Прикладные кейсы и пользовательские сценарии\n- Связка интерфейса, логики и AI-сервиса\n\n**Статус:** заготовка 4-го потока","x":120,"y":900,"width":900,"height":360},
+		{"id":"module-04","type":"text","text":"# Module 04\n\n## Облачная инфраструктура\n\n- VPS, серверы и домены\n- DNS, веб-сервер и публикация\n- Базовые принципы рабочего deployment\n\n**Статус:** заготовка 4-го потока","x":120,"y":1350,"width":900,"height":360},
+		{"id":"module-05","type":"text","text":"# Module 05\n\n## Разработка веб-приложений с помощью AI\n\n- Frontend, backend и API\n- AI-assisted workflow разработки\n- Подготовка приложения к публикации\n\n**Статус:** заготовка 4-го потока","x":120,"y":1800,"width":900,"height":360},
+		{"id":"module-06","type":"text","text":"# Module 06\n\n## Автоматизация процессов\n\n- n8n, cron и workflow-системы\n- Триггеры, интеграции и очереди задач\n- Связка API, форм, баз данных и каналов\n\n**Статус:** заготовка 4-го потока","x":120,"y":2250,"width":900,"height":360},
+		{"id":"module-07","type":"text","text":"# Module 07\n\n## AI-автоматизация бизнес-процессов\n\n- CRM, документооборот и SMM-процессы\n- Фоновые задачи, webhooks и расписания\n- Переход от отдельных задач к процессам\n\n**Статус:** заготовка 4-го потока","x":120,"y":2700,"width":900,"height":360},
+		{"id":"module-08","type":"text","text":"# Module 08\n\n## Голос и звук\n\n- Распознавание и синтез речи\n- Телефония и голосовые интерфейсы\n- Архитектура voice agents\n\n**Статус:** заготовка 4-го потока","x":120,"y":3150,"width":900,"height":360},
+		{"id":"module-09","type":"text","text":"# Module 09\n\n## Распознавание и генерация изображений и видео\n\n- Vision-модели и OCR\n- Генерация изображений и видеоконтента\n- Прикладные мультимодальные сценарии\n\n**Статус:** заготовка 4-го потока","x":120,"y":3600,"width":900,"height":360},
+		{"id":"module-10","type":"text","text":"# Module 10\n\n## Агентные системы в реальном мире\n\n- AI в бизнес-процессах, командах и продуктах\n- Автономность, контроль и human-in-the-loop\n- Безопасное внедрение агентных решений\n\n**Статус:** заготовка 4-го потока","x":120,"y":4050,"width":900,"height":360},
+		{"id":"module-11","type":"text","text":"# Module 11\n\n## Финальная сборка проектов\n\n- Архитектура итогового решения\n- Подготовка демонстрации\n- Проверка готовности проекта к защите\n\n**Статус:** программная заготовка 4-го потока","x":120,"y":4500,"width":900,"height":360},
+		{"id":"module-12","type":"text","text":"# Module 12\n\n## Защита проектов\n\n- Демонстрация итогового решения\n- Обсуждение архитектуры и результата\n- Финальная обратная связь\n\n**Статус:** программная заготовка 4-го потока","x":120,"y":4950,"width":900,"height":360},
+		{"id":"open-lesson-title","type":"text","text":"# Module 00 — Открытый урок\n\n## 4-й поток курса AI Business Automation\n\n- Открытый урок: 11.08.2026\n- Старт Module 01: 17.08.2026\n- Занятия по понедельникам до начала октября\n\nМаршрут курса: от основ AI и LLM до агентных систем, автоматизации и защиты проектов.","x":120,"y":-1120,"width":980,"height":340},
+		{"id":"2fc080b024945304","x":240,"y":-580,"width":682,"height":360,"type":"text","text":"#### Николай Секачев (@sekachev)\n- **Бэкграунд**: Астрофизика, юриспруденция, МВА.\n- **Опыт**: 25 лет в бизнесе и инвестициях.\n- **Преподавание**: Stockholm School of Economics (Riga).\n- Visionary of the Year 2025 (Baltic Business Club).\n- **Экспертиза**: Agentic AI трансформация и стратегический консалтинг.\n"}
+	],
+	"edges":[
+		{"id":"edge-01-02","fromNode":"module-01","fromSide":"bottom","toNode":"module-02","toSide":"top"},
+		{"id":"edge-02-03","fromNode":"module-02","fromSide":"bottom","toNode":"module-03","toSide":"top"},
+		{"id":"edge-03-04","fromNode":"module-03","fromSide":"bottom","toNode":"module-04","toSide":"top"},
+		{"id":"edge-04-05","fromNode":"module-04","fromSide":"bottom","toNode":"module-05","toSide":"top"},
+		{"id":"edge-05-06","fromNode":"module-05","fromSide":"bottom","toNode":"module-06","toSide":"top"},
+		{"id":"edge-06-07","fromNode":"module-06","fromSide":"bottom","toNode":"module-07","toSide":"top"},
+		{"id":"edge-07-08","fromNode":"module-07","fromSide":"bottom","toNode":"module-08","toSide":"top"},
+		{"id":"edge-08-09","fromNode":"module-08","fromSide":"bottom","toNode":"module-09","toSide":"top"},
+		{"id":"edge-09-10","fromNode":"module-09","fromSide":"bottom","toNode":"module-10","toSide":"top"},
+		{"id":"edge-10-11","fromNode":"module-10","fromSide":"bottom","toNode":"module-11","toSide":"top"},
+		{"id":"edge-11-12","fromNode":"module-11","fromSide":"bottom","toNode":"module-12","toSide":"top"},
+		{"id":"c2eff4d99dc95734","fromNode":"open-lesson-title","fromSide":"bottom","toNode":"2fc080b024945304","toSide":"top"},
+		{"id":"a887e1a2ce8ed009","fromNode":"2fc080b024945304","fromSide":"bottom","toNode":"module-01","toSide":"top"}
+	]
+}
