@@ -160,7 +160,7 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="weights">1. Модель и веса (Цена квартиры)</button>
       <button class="tab-btn" data-tab="traininf">2. Training vs Inference</button>
-      <button class="tab-btn" data-tab="globe">3. Глобус и параметры (393 → 1T)</button>
+      <button class="tab-btn" data-tab="globe">3. Глобус, параметры и квантование</button>
     </div>
 
     <!-- TAB 1: WEIGHTS -->
@@ -248,16 +248,23 @@
     <section id="tab-globe" class="panel">
       <div class="grid-2">
         <div class="card">
-          <h2>Масштаб «глобуса» = количество параметров</h2>
+          <h2>Масштаб «глобуса» и квантование весов</h2>
           <input id="s-scale" type="range" min="0" max="3" step="1" value="1" />
           <div class="row" style="margin-top:6px; color:#94a3b8;">
             <span>393 (микро)</span><span>7B (компакт)</span><span>70B (рабочая)</span><span>1T (флагман)</span>
+          </div>
+          <div style="margin:12px 0 4px; font-size:13px; color:#94a3b8;">Точность весов (квантование):</div>
+          <div id="quant-btns" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn secondary quant-btn" data-q="fp32" type="button">FP32 (32 бита)</button>
+            <button class="btn quant-btn" data-q="fp16" type="button">FP16 (16 бит)</button>
+            <button class="btn secondary quant-btn" data-q="int8" type="button">INT8 (8 бит)</button>
+            <button class="btn secondary quant-btn" data-q="int4" type="button">INT4 (4 бита)</button>
           </div>
           <div class="stat-grid">
             <div class="stat"><div class="k">Параметры (веса)</div><div class="v mono" id="g-params">7 000 000 000</div></div>
             <div class="stat"><div class="k">Размер файла весов</div><div class="v mono" id="g-size">~14 ГБ</div></div>
             <div class="stat"><div class="k">Железо для запуска</div><div class="v" id="g-hw">Ноутбук / 1 GPU (16+ ГБ)</div></div>
-            <div class="stat"><div class="k">Скорость и стоимость</div><div class="v" id="g-cost">Быстро и дёшево</div></div>
+            <div class="stat"><div class="k">Точность и скорость</div><div class="v" id="g-cost">База без потерь</div></div>
           </div>
           <p class="subtitle" id="g-desc" style="margin-top:12px;"></p>
         </div>
@@ -377,37 +384,61 @@
     });
     renderTrain();
 
-    // Tab 3: Globe & parameters
+    // Tab 3: Globe, parameters & quantization
     const scales = [
       {
-        params: '393', size: '~2 КБ', hw: 'Любой процессор / браузер',
-        cost: 'Мгновенно · бесплатно', grid: 2, dots: 8,
-        desc: 'Простая регрессия (например, оценка квартиры по 4 признакам). Как карманный глобус без названий стран — но решает свою задачу идеально.'
+        params: '393', paramCount: 393, grid: 2, dots: 8,
+        desc: 'Простая регрессия (оценка квартиры по нескольким признакам). Как карманный глобус — но решает свою задачу идеально.'
       },
       {
-        params: '7B (7 млрд)', size: '~14 ГБ (или 4 ГБ q4)', hw: 'Ноутбук (Mac M-серии) / 1 GPU',
-        cost: 'Очень быстро · дёшево', grid: 5, dots: 24,
+        params: '7B (7 млрд)', paramCount: 7e9, grid: 5, dots: 24,
         desc: 'Компактная языковая или vision-модель. Отлично подходит для классификации, извлечения полей и типовых ответов.'
       },
       {
-        params: '70B (70 млрд)', size: '~140 ГБ', hw: 'Выделенный сервер с 2–4 GPU',
-        cost: 'Средняя скорость и цена', grid: 9, dots: 52,
-        desc: 'Рабочая «лошадка» для сложной бизнес-логики, аналитики документов и агентных цепочек.'
+        params: '70B (70 млрд)', paramCount: 70e9, grid: 9, dots: 52,
+        desc: 'Рабочая модель для сложной бизнес-логики, аналитики документов и агентных цепочек.'
       },
       {
-        params: '1T+ (> 1 триллиона)', size: '~2 ТБ', hw: 'Облачный дата-центр (API)',
-        cost: 'Медленнее и дороже всех', grid: 14, dots: 96,
-        desc: 'Флагманская модель (уровень frontier LLM). Максимальная детализация «глобуса» для сложных рассуждений, кода и архитектуры.'
+        params: '1T+ (> 1 триллиона)', paramCount: 1e12, grid: 14, dots: 96,
+        desc: 'Флагманская модель (frontier LLM). Максимальная детализация «глобуса» для сложных рассуждений, кода и архитектуры.'
       }
     ];
-    function renderGlobe(idx) {
-      const s = scales[idx];
+    const quants = {
+      fp32: { bytes: 4, label: 'Эталон обучения (100%)' },
+      fp16: { bytes: 2, label: 'База без потерь (50%)' },
+      int8: { bytes: 1, label: 'Сжатие 2× · почти без потерь' },
+      int4: { bytes: 0.5, label: 'Сжатие 4× · лёгкий запуск' }
+    };
+    let currentScale = 1;
+    let currentQuant = 'fp16';
+
+    function formatBytes(bytes) {
+      if (bytes < 1024 * 1024) return '~' + Math.max(1, Math.round(bytes / 1024)) + ' КБ';
+      const gb = bytes / 1e9;
+      if (gb >= 1000) return '~' + (gb / 1000).toFixed(1).replace('.0', '') + ' ТБ';
+      if (gb < 10) return '~' + gb.toFixed(1).replace('.0', '') + ' ГБ';
+      return '~' + Math.round(gb) + ' ГБ';
+    }
+
+    function hwForSize(bytes) {
+      const gb = bytes / 1e9;
+      if (gb < 0.01) return 'Любой CPU / браузер';
+      if (gb <= 16) return 'Ноутбук (Mac M / 1 GPU)';
+      if (gb <= 48) return 'Мощный ноутбук / 1×48 ГБ GPU';
+      if (gb <= 160) return 'Сервер с 2–4 GPU';
+      return 'Кластер дата-центра (API)';
+    }
+
+    function renderGlobe() {
+      const s = scales[currentScale];
+      const q = quants[currentQuant];
+      const totalBytes = s.paramCount * q.bytes;
       document.getElementById('g-params').textContent = s.params;
-      document.getElementById('g-size').textContent = s.size;
-      document.getElementById('g-hw').textContent = s.hw;
-      document.getElementById('g-cost').textContent = s.cost;
+      document.getElementById('g-size').textContent = formatBytes(totalBytes);
+      document.getElementById('g-hw').textContent = hwForSize(totalBytes);
+      document.getElementById('g-cost').textContent = q.label;
       document.getElementById('g-desc').textContent = s.desc;
-      document.getElementById('g-detail-lbl').textContent = `Сетка ${s.grid}×${s.grid} · ${s.dots} опорных точек`;
+      document.getElementById('g-detail-lbl').textContent = `Сетка ${s.grid}×${s.grid} · ${s.dots} опорных точек · ${currentQuant.toUpperCase()}`;
 
       const gridEl = document.getElementById('globe-grid');
       const dotsEl = document.getElementById('globe-dots');
@@ -437,12 +468,23 @@
         const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         c.setAttribute('cx', cx.toFixed(1));
         c.setAttribute('cy', cy.toFixed(1));
-        c.setAttribute('r', idx === 0 ? '4.5' : (idx === 1 ? '3.2' : '2.2'));
+        c.setAttribute('r', currentScale === 0 ? '4.5' : (currentScale === 1 ? '3.2' : '2.2'));
         dotsEl.appendChild(c);
       }
     }
-    document.getElementById('s-scale').addEventListener('input', e => renderGlobe(+e.target.value));
-    renderGlobe(1);
+    document.getElementById('s-scale').addEventListener('input', e => {
+      currentScale = +e.target.value;
+      renderGlobe();
+    });
+    document.querySelectorAll('.quant-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentQuant = btn.dataset.q;
+        document.querySelectorAll('.quant-btn').forEach(b => b.classList.add('secondary'));
+        btn.classList.remove('secondary');
+        renderGlobe();
+      });
+    });
+    renderGlobe();
   </script>
 </body>
 </html>

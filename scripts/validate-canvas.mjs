@@ -86,17 +86,8 @@ for (const node of nodes) {
       warnings.push(`${node.id}: ${visibleLen} visible chars; shorten if possible (target <= 450)`);
     }
 
-    let inCode = false;
-    const lines = text.split(/\r?\n/);
-    for (let i = 0; i < lines.length; i += 1) {
-      const line = lines[i];
-      if (line.trim().startsWith("```")) {
-        inCode = !inCode;
-        continue;
-      }
-      if (inCode && line.length > 60) {
-        errors.push(`${node.id}: code block line ${i + 1} is ${line.length} chars (max 60)`);
-      }
+    if (/^```text\b/im.test(text)) {
+      errors.push(`${node.id}: forbidden \`\`\`text ASCII block — use inline HTML or <svg> instead`);
     }
 
     const noInlineCode = text.replace(/`[^`]+`/g, "");
