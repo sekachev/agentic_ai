@@ -17,4 +17,7 @@ credentials*.json
 .DS_Store
 Thumbs.db
 .gstack/
-.gstack/
+
+# Large local media
+*.mp4
+*.mov
