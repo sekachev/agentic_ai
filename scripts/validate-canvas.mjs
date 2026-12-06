@@ -90,6 +90,14 @@ for (const node of nodes) {
       errors.push(`${node.id}: forbidden \`\`\`text ASCII block — use inline HTML or <svg> instead`);
     }
 
+    const italicCitationRe =
+      /\*\([^)]*(?:Google\s+MLCC|Microsoft\s+AI-?900|Stanford|CS\d{3}|MIT\s*6\.S191|\bMIT\b|Elements\s+of\s+AI|DeepLearning\.AI|Hugging\s+Face|Anthropic|OpenAI|Coursera|Andrew\s+Ng|Karpathy|A\.\s*Samuel|Mitchell)[^)]*\)\*/i;
+    const plainCourseRe =
+      /\([^)]*(?:Google\s+MLCC|Microsoft\s+AI-?900|Stanford\s+CS|CS229|CS265|CS221|CS324|MIT\s*6\.S191|Elements\s+of\s+AI|DeepLearning\.AI)[^)]*\)/i;
+    if (italicCitationRe.test(text) || plainCourseRe.test(text)) {
+      errors.push(`${node.id}: forbidden external course/guide citation inside slide`);
+    }
+
     const noInlineCode = text.replace(/`[^`]+`/g, "");
     for (const [openTag, closeTag] of [
       ["<svg", "</svg>"],
@@ -267,4 +275,6 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`OK: ${path.basename(canvasPath)} — ${nodes.length} nodes, ${edges.length} edges, 0 warnings`);
+console.log(
+  `OK: ${path.basename(canvasPath)} — ${nodes.length} nodes, ${edges.length} edges, ${warnings.length} warnings`,
+);
