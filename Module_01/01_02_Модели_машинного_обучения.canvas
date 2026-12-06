@@ -1,85 +1,170 @@
 {
   "nodes": [
     {
-      "id": "m1p3-title",
+      "id": "title",
       "type": "text",
       "x": 0,
       "y": 0,
-      "width": 1000,
-      "height": 260,
-      "text": "# Модуль 01 · Пара 3\n\n## Модели машинного обучения: как они устроены\n\nОт интуиции «что такое модель» к пониманию **архитектуры, весов, параметров, обучения и инференса**."
+      "width": 860,
+      "height": 420,
+      "color": "6",
+      "text": "# Модуль 01 · Пара 3\n\n## Модели машинного обучения: как они устроены\n\n**Физика модели:** архитектура, веса, обучение, инференс и аналогия с глобусом"
     },
     {
-      "id": "m1p3-types",
+      "id": "start_plan",
       "type": "text",
       "x": 0,
-      "y": 340,
-      "width": 760,
-      "height": 380,
-      "text": "## Какие бывают модели машинного обучения\n\n- **Табличные / регрессионные:** прогноз цены квартиры, спроса, оттока клиентов, скоринг.\n- **Компьютерное зрение (Vision):** детекция объектов (YOLO), распознавание текста (OCR), контроль качества.\n- **Языковые модели (LLM):** понимание и генерация текста, кода, структурированных ответов и рассуждений.\n- **Аудио и генеративные модели:** речь (STT/TTS), музыка, генерация изображений и видео."
+      "y": 580,
+      "width": 860,
+      "height": 440,
+      "color": "5",
+      "text": "# О чём будем говорить\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Физика модели</strong><br><span style=\"color:#94a3b8;\">Код архитектуры + файл весов</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Нейроны и веса</strong><br><span style=\"color:#94a3b8;\">Как в числах хранится опыт</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Training vs Inference</strong><br><span style=\"color:#94a3b8;\">Недели GPU vs миллисекунды</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>4. Глобус и параметры</strong><br><span style=\"color:#94a3b8;\">Масштаб, качество и интерактив</span></div></div>"
     },
     {
-      "id": "m1p3-globe",
-      "type": "text",
-      "x": 860,
-      "y": 440,
-      "width": 780,
-      "height": 400,
-      "text": "## Аналогия: глобус — это модель Земли 🌍\n\n- Глобус не содержит каждый дом, дерево и переулок — он передаёт реальный мир **в упрощённом виде**.\n- **Маленький школьный глобус:** лёгкий, дешёвый, помещается на столе, но показывает только континенты и крупные города.\n- **Большой детальный глобус:** тяжелее, сложнее в изготовлении, но хранит рельеф, мелкие острова и точные расстояния.\n- **ML-модель устроена так же:** она сжимает знания о мире в числовое приближение; чем детальнее «глобус», тем больше он весит и тем точнее ответы."
-    },
-    {
-      "id": "m1p3-physical",
+      "id": "topic_1",
       "type": "text",
       "x": 0,
-      "y": 900,
-      "width": 760,
-      "height": 380,
-      "text": "## Как модель выглядит физически?\n\n- Внутри нет «облачной магии» — на диске любая модель состоит из двух конкретных вещей:\n  1. **Код архитектуры нейросети:** программа, описывающая слои, их связи и порядок математических операций (десятки или сотни строк кода).\n  2. **Файл весов:** набор числовых коэффициентов (обычно файлы `.safetensors` или `.gguf` весом от мегабайт до сотен гигабайт).\n- **Главная формула:** `Модель = Архитектура (код) + Веса (числа)`."
+      "y": 1440,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 1. Модель = Код архитектуры + Веса"
     },
     {
-      "id": "m1p3-weights",
-      "type": "text",
-      "x": 860,
-      "y": 1000,
-      "width": 780,
-      "height": 380,
-      "text": "## Что такое нейросеть и веса?\n\n- **Искусственный нейрон (перцептрон):** принимает числа на вход, умножает каждое на свой **вес**, складывает и пропускает через функцию активации.\n- **Нейросеть:** тысячи или миллиарды таких простых нейронов, соединённых в слои друг за другом.\n- **Веса (weights):** это числа-коэффициенты, определяющие, насколько сильно каждый сигнал влияет на результат.\n- В простой линейной модели веса всего 2–10; в современной LLM — десятки и сотни миллиардов таких чисел."
-    },
-    {
-      "id": "m1p3-train-inf",
+      "id": "topic_1_child_01",
       "type": "text",
       "x": 0,
-      "y": 1460,
+      "y": 1820,
+      "width": 860,
+      "height": 560,
+      "color": "2",
+      "text": "# Какие бывают модели ML\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>Табличные</strong><br><span style=\"color:#94a3b8;\">Цена квартиры, спрос, скоринг</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>Vision</strong><br><span style=\"color:#94a3b8;\">Детекция (YOLO), документы (OCR)</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>Языковые (LLM)</strong><br><span style=\"color:#94a3b8;\">Текст, код, рассуждения, агенты</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>Аудио и видео</strong><br><span style=\"color:#94a3b8;\">Речь (STT/TTS), фото, анимация</span></div></div>\n\n```text\n[Вход: таблица / кадр / текст] -> [Модель] -> [Прогноз]\n```"
+    },
+    {
+      "id": "topic_1_child_02",
+      "type": "text",
+      "x": 1040,
+      "y": 1820,
+      "width": 860,
+      "height": 560,
+      "color": "2",
+      "text": "# Как модель выглядит на диске\n\n<svg viewBox=\"0 0 780 210\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"25\" width=\"210\" height=\"130\" rx=\"14\" fill=\"#1e2336\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"115\" y=\"72\" fill=\"#f8fafc\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\">architecture.py</text><text x=\"115\" y=\"102\" fill=\"#94a3b8\" font-size=\"14\" text-anchor=\"middle\">Схема слоёв (КБ)</text><text x=\"255\" y=\"100\" fill=\"#e2e8f0\" font-size=\"32\" font-weight=\"700\" text-anchor=\"middle\">+</text><rect x=\"290\" y=\"25\" width=\"220\" height=\"130\" rx=\"14\" fill=\"#261f38\" stroke=\"#a78bfa\" stroke-width=\"2\"/><text x=\"400\" y=\"72\" fill=\"#f8fafc\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\">weights.safetensors</text><text x=\"400\" y=\"102\" fill=\"#94a3b8\" font-size=\"14\" text-anchor=\"middle\">Набор чисел-весов (ГБ)</text><text x=\"545\" y=\"100\" fill=\"#e2e8f0\" font-size=\"32\" font-weight=\"700\" text-anchor=\"middle\">=</text><rect x=\"580\" y=\"25\" width=\"185\" height=\"130\" rx=\"14\" fill=\"#163029\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"672\" y=\"78\" fill=\"#6ee7b7\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">ML-модель</text><text x=\"672\" y=\"106\" fill=\"#94a3b8\" font-size=\"13\" text-anchor=\"middle\">Готова к запуску</text></svg>\n\n- Внутри нет «магии в облаке»: это **код схемы + большой файл чисел**."
+    },
+    {
+      "id": "topic_1_child_03",
+      "type": "text",
+      "x": 2080,
+      "y": 1820,
+      "width": 860,
+      "height": 560,
+      "color": "2",
+      "text": "# Нейрон (перцептрон) и веса\n\n```text\n[Площадь 55] --(* w1 = 2200)-->\\\n[Район  4 ] --(* w2 = 12000)--> ( Σ + b ) -> 193 000 €\n[Ремонт 3 ] --(* w3 = 8000)--->/\n```\n\n- **Нейросеть:** миллионы таких узлов, соединённых в слои.\n\n<details><summary>Вопрос группе: что меняется при обучении — код или веса?</summary><p style=\"margin-top:8px;color:#6ee7b7;\"><strong>Ответ:</strong> код архитектуры фиксирован, меняются только числовые коэффициенты <code>w1, w2, w3...</code> — в них записан весь опыт модели.</p></details>"
+    },
+    {
+      "id": "topic_2",
+      "type": "text",
+      "x": 0,
+      "y": 2860,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 2. Обучение (Training) vs Инференс (Inference)"
+    },
+    {
+      "id": "topic_2_child_01",
+      "type": "text",
+      "x": 0,
+      "y": 3240,
+      "width": 860,
+      "height": 560,
+      "color": "3",
+      "text": "# Две жизни одной модели\n\n<svg viewBox=\"0 0 820 260\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"14\" width=\"800\" height=\"106\" rx=\"12\" fill=\"#281f38\" stroke=\"#a78bfa\" stroke-width=\"1.8\"/><text x=\"28\" y=\"44\" fill=\"#ddd6fe\" font-size=\"17\" font-weight=\"700\">TRAINING (обучение) — подбор весов</text><text x=\"28\" y=\"74\" fill=\"#cbd5e1\" font-size=\"14\">Терабайты данных → 1000+ GPU → считаем ошибку → подкручиваем веса</text><text x=\"28\" y=\"98\" fill=\"#fbbf24\" font-size=\"13\" font-weight=\"600\">Недели работы · миллионы $ · делается 1 раз</text><rect x=\"10\" y=\"138\" width=\"800\" height=\"106\" rx=\"12\" fill=\"#152c26\" stroke=\"#34d399\" stroke-width=\"1.8\"/><text x=\"28\" y=\"168\" fill=\"#6ee7b7\" font-size=\"17\" font-weight=\"700\">INFERENCE (инференс) — работа по готовым весам</text><text x=\"28\" y=\"198\" fill=\"#cbd5e1\" font-size=\"14\">1 запрос → 🔒 замороженные веса → мгновенный прогноз</text><text x=\"28\" y=\"222\" fill=\"#34d399\" font-size=\"13\" font-weight=\"600\">Миллисекунды · доли цента · миллионы раз в день</text></svg>"
+    },
+    {
+      "id": "topic_2_child_02",
+      "type": "text",
+      "x": 1040,
+      "y": 3240,
+      "width": 860,
+      "height": 560,
+      "color": "3",
+      "text": "# Контраст в цифрах\n\n```text\nTRAINING  : 10 000 GPU | 10 дней | ~$3.5M | 1 раз\nINFERENCE : 1 GPU / ПК | 50 мс   | ~0.01¢ | 1M+ раз\n```\n\n- **Аналогия:** обучение — это 15 лет школы и университета.\n- **Инференс:** 3 секунды, чтобы ответить на вопрос клиента.\n- В реальных проектах мы почти всегда платим только за **Inference**."
+    },
+    {
+      "id": "topic_2_child_03",
+      "type": "text",
+      "x": 2080,
+      "y": 3240,
+      "width": 860,
+      "height": 560,
+      "color": "3",
+      "text": "# Практический смысл для бизнеса\n\n- Пишете запрос в ChatGPT или `yolo.sekachev.ee` — это **Inference**.\n- Передаёте прайс в промпт — модель **не переобучается**, а читает контекст.\n\n<details><summary>Мини-тест: почему модель может не знать вчерашние цены?</summary><p style=\"margin-top:8px;color:#fde68a;\">Её веса заморожены на момент окончания Training. Свежие данные подаются в контекст, через базу данных или поиск уже на этапе Inference.</p></details>"
+    },
+    {
+      "id": "topic_3",
+      "type": "text",
+      "x": 0,
+      "y": 4280,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 3. Параметры и аналогия с глобусом 🌍"
+    },
+    {
+      "id": "topic_3_child_01",
+      "type": "text",
+      "x": 0,
+      "y": 4660,
+      "width": 860,
+      "height": 560,
+      "color": "4",
+      "text": "# Аналогия: глобус — это модель Земли\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;\"><div style=\"background:#1c2130;border:1px solid #3b4259;border-radius:10px;padding:12px;\"><strong>Школьный глобус</strong><br><span style=\"color:#94a3b8;\">Лёгкий и дешёвый, видны континенты и крупные города, без мелких деталей</span></div><div style=\"background:#1c2436;border:1px solid #38bdf8;border-radius:10px;padding:12px;\"><strong>Детальный глобус 2м</strong><br><span style=\"color:#94a3b8;\">Тяжёлый и дорогой, но передаёт острова, рельеф и точные расстояния</span></div></div>\n\n- Глобус **не хранит каждый дом**, он сжимает Землю в упрощённую модель — точно так же работают веса нейросети."
+    },
+    {
+      "id": "topic_3_child_02",
+      "type": "text",
+      "x": 1040,
+      "y": 4660,
+      "width": 860,
+      "height": 560,
+      "color": "4",
+      "text": "# Шкала параметров и ресурсов\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;\"><div style=\"background:#1c2130;border:1px solid #3b4259;border-radius:10px;padding:10px;\"><strong>393 параметра (~2 КБ)</strong><br><span style=\"color:#94a3b8;\">Регрессия цены квартиры</span></div><div style=\"background:#1c2130;border:1px solid #3b4259;border-radius:10px;padding:10px;\"><strong>7B (~14 ГБ)</strong><br><span style=\"color:#94a3b8;\">Локальный запуск на ноутбуке</span></div><div style=\"background:#1c2130;border:1px solid #3b4259;border-radius:10px;padding:10px;\"><strong>70B (~140 ГБ)</strong><br><span style=\"color:#94a3b8;\">Сервер, рабочая бизнес-логика</span></div><div style=\"background:#1c2130;border:1px solid #3b4259;border-radius:10px;padding:10px;\"><strong>1T+ (~2 ТБ)</strong><br><span style=\"color:#94a3b8;\">Дата-центр, сложный код и анализ</span></div></div>"
+    },
+    {
+      "id": "topic_3_child_03",
+      "type": "text",
+      "x": 2080,
+      "y": 4660,
+      "width": 860,
+      "height": 560,
+      "color": "4",
+      "text": "# Инженерный баланс и живой стенд\n\n```text\n[Качество + Знания]  <--->  [Скорость + Цена + Память]\n```\n\n- Массовая сортировка писем → компактная быстрая модель.\n- Сложная архитектура и код → флагман по API.\n\n👉 [[Module_01/assets/ml_model_playground.html|Открыть интерактивную лабораторию в браузере]]"
+    },
+    {
+      "id": "end",
+      "type": "text",
+      "x": 0,
+      "y": 5700,
       "width": 860,
       "height": 480,
-      "text": "## Обучение (Training) vs Инференс (Inference)\n\n| Этап | Что происходит | Сколько занимает и стоит |\n|---|---|---|\n| **Обучение (Training)** | Модель «читает» терабайты примеров и миллионы раз подкручивает веса, чтобы ошибаться меньше | Недели и месяцы на кластерах из тысяч GPU; миллионы долларов |\n| **Инференс (Inference)** | Веса уже заморожены; модель один раз прогоняет ваш запрос через числа и выдаёт ответ | Миллисекунды или секунды; доли цента по API или локально на ПК |\n\n- **Аналогия:** обучение — это 15 лет школы и университета; инференс — 5 секунд, чтобы ответить на вопрос клиента."
-    },
-    {
-      "id": "m1p3-params",
-      "type": "text",
-      "x": 960,
-      "y": 1560,
-      "width": 760,
-      "height": 400,
-      "text": "## Количество параметров и качество\n\n- **Параметры** — это буквально количество весов (чисел) в файле модели: `7B` = 7 миллиардов чисел, `70B` = 70 миллиардов.\n- **Больше параметров:** детальнее «глобус», выше качество сложных рассуждений и знание редких фактов.\n- **Обратная сторона:** модель тяжелее, требует больше видеопамяти (VRAM), отвечает медленнее и стоит дороже на каждом запросе.\n- **Практика инженера:** не всегда нужна самая большая модель — под массовую задачу часто побеждает быстрая и компактная."
-    },
-    {
-      "id": "m1p3-summary",
-      "type": "text",
-      "x": 0,
-      "y": 2040,
-      "width": 860,
-      "height": 380,
-      "text": "## Итоги Модуля 01 и переход к домашней работе\n\n- **Детерминированный vs вероятностный подход:** понимаем, где нужны строгие правила, а где — модели ML.\n- **Физическая суть модели:** это код архитектуры + файл весов, который подбирается один раз на обучении и затем быстро работает на инференсе.\n- **Аналогия с глобусом:** параметры задают масштаб детализации модели, её точность, цену и скорость.\n- **Дальше (самостоятельная работа, 6 ак. ч.):** выбираем процесс для своего проекта и тестируем гипотезы на реальных LLM ([homework.md](Module_01/homework.md))."
+      "color": "5",
+      "text": "# Ключевые takeaways · Пара 3\n\n- **Модель = Архитектура (код) + Веса (числа)** — без «облачной магии».\n- **Training** создаёт веса долго и дорого; **Inference** даёт ответ за миллисекунды.\n- **Количество параметров** = детализация «глобуса» (баланс качества, скорости и цены).\n- **Дальше (дома, 6 ак. ч.):** выбираем процесс для проекта в [homework.md](Module_01/homework.md)."
     }
   ],
   "edges": [
-    { "id": "e1", "fromNode": "m1p3-title", "fromSide": "bottom", "toNode": "m1p3-types", "toSide": "top" },
-    { "id": "e2", "fromNode": "m1p3-types", "fromSide": "right", "toNode": "m1p3-globe", "toSide": "top" },
-    { "id": "e3", "fromNode": "m1p3-globe", "fromSide": "bottom", "toNode": "m1p3-physical", "toSide": "right" },
-    { "id": "e4", "fromNode": "m1p3-physical", "fromSide": "right", "toNode": "m1p3-weights", "toSide": "top" },
-    { "id": "e5", "fromNode": "m1p3-weights", "fromSide": "bottom", "toNode": "m1p3-train-inf", "toSide": "right" },
-    { "id": "e6", "fromNode": "m1p3-train-inf", "fromSide": "right", "toNode": "m1p3-params", "toSide": "top" },
-    { "id": "e7", "fromNode": "m1p3-params", "fromSide": "bottom", "toNode": "m1p3-summary", "toSide": "right" }
+    { "id": "e01", "fromNode": "title", "fromSide": "bottom", "toNode": "start_plan", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e02", "fromNode": "start_plan", "fromSide": "bottom", "toNode": "topic_1", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e03", "fromNode": "topic_1", "fromSide": "left", "toNode": "topic_2", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e04", "fromNode": "topic_2", "fromSide": "left", "toNode": "topic_3", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e05", "fromNode": "topic_3", "fromSide": "left", "toNode": "end", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e06", "fromNode": "topic_1", "fromSide": "bottom", "toNode": "topic_1_child_01", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e07", "fromNode": "topic_1_child_01", "fromSide": "right", "toNode": "topic_1_child_02", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e08", "fromNode": "topic_1_child_02", "fromSide": "right", "toNode": "topic_1_child_03", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e09", "fromNode": "topic_2", "fromSide": "bottom", "toNode": "topic_2_child_01", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e10", "fromNode": "topic_2_child_01", "fromSide": "right", "toNode": "topic_2_child_02", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e11", "fromNode": "topic_2_child_02", "fromSide": "right", "toNode": "topic_2_child_03", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e12", "fromNode": "topic_3", "fromSide": "bottom", "toNode": "topic_3_child_01", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e13", "fromNode": "topic_3_child_01", "fromSide": "right", "toNode": "topic_3_child_02", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e14", "fromNode": "topic_3_child_02", "fromSide": "right", "toNode": "topic_3_child_03", "toSide": "left", "toEnd": "arrow" }
   ]
 }

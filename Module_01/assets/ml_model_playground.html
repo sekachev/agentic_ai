@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Модуль 01 · Пара 3 — Интерактивная лаборатория ML-моделей</title>
+  <style>
+    :root {
+      --bg: #11131a;
+      --panel: #191c27;
+      --card: #212534;
+      --border: #323850;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #8b5cf6;
+      --cyan: #22d3ee;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 22px; margin: 0; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #2a2146;
+      color: #e9d5ff;
+      border-color: var(--accent);
+    }
+    .panel {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2, .card h3 { margin: 0 0 12px; font-size: 16px; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .big-num { font-size: 32px; font-weight: 800; color: var(--cyan); margin: 6px 0; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #172e2a;
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+    }
+    .pill.purple { background: #2d1f4d; color: #ddd6fe; border-color: var(--accent); }
+    .pill.amber { background: #362611; color: #fde68a; border-color: var(--amber); }
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: #2b3147;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .formula-box {
+      background: #12141d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: #151822;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .v { font-size: 16px; font-weight: 700; margin-top: 3px; }
+    .bar-wrap { height: 10px; background: #12141d; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); transition: width 0.2s ease; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Интерактивная лаборатория: как устроена ML-модель</h1>
+        <div class="subtitle">Модуль 01 · Веса, Training vs Inference, параметры и аналогия с глобусом</div>
+      </div>
+      <span class="pill purple">AI - 2026-05 · Demo</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="weights">1. Модель и веса (Цена квартиры)</button>
+      <button class="tab-btn" data-tab="traininf">2. Training vs Inference</button>
+      <button class="tab-btn" data-tab="globe">3. Глобус и параметры (393 → 1T)</button>
+    </div>
+
+    <!-- TAB 1: WEIGHTS -->
+    <section id="tab-weights" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Входы (характеристики квартиры) + Веса (опыт модели)</h2>
+          <div class="row">
+            <label>Площадь: <strong id="v-area">55</strong> м²</label>
+            <span class="mono">вес w₁ = <strong id="vw-area">2200</strong> €/м²</span>
+          </div>
+          <input id="s-area" type="range" min="20" max="150" value="55" />
+          <input id="w-area" type="range" min="1000" max="4000" step="50" value="2200" />
+
+          <div class="row" style="margin-top:14px;">
+            <label>Район (1 окраина — 5 центр): <strong id="v-dist">4</strong></label>
+            <span class="mono">вес w₂ = <strong id="vw-dist">12000</strong> €</span>
+          </div>
+          <input id="s-dist" type="range" min="1" max="5" value="4" />
+          <input id="w-dist" type="range" min="0" max="25000" step="1000" value="12000" />
+
+          <div class="row" style="margin-top:14px;">
+            <label>Ремонт (1 без — 5 свежий): <strong id="v-reno">3</strong></label>
+            <span class="mono">вес w₃ = <strong id="vw-reno">8000</strong> €</span>
+          </div>
+          <input id="s-reno" type="range" min="1" max="5" value="3" />
+          <input id="w-reno" type="range" min="0" max="15000" step="500" value="8000" />
+
+          <div class="row" style="margin-top:14px;">
+            <label>Режим расчёта</label>
+            <button id="toggle-mode" class="btn secondary" type="button">Вероятностный (ML)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Результат инференса (прямой проход)</h2>
+          <span id="mode-badge" class="pill">Вероятностная оценка · диапазон ±7%</span>
+          <div class="big-num mono" id="price-out">193 000 €</div>
+          <div class="mono" id="range-out" style="color:#94a3b8; font-size:13px;">Ожидаемый коридор: 179 490 € – 206 510 €</div>
+          <div class="formula-box mono" id="formula-out"></div>
+          <p class="subtitle" style="margin-top:14px;">
+            <strong>Идея:</strong> код архитектуры (`Σ x·w + b`) не меняется. Меняются только числа <strong>весов (w)</strong>.
+            В детерминированном калькуляторе формулу жёстко задаёт человек; в ML-модели веса подбираются автоматически на тысячах прошлых сделок.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRAINING VS INFERENCE -->
+    <section id="tab-traininf" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Этап 1: Training (подбор весов на данных)</h2>
+          <p class="subtitle">Нажимайте «Шаг обучения» — модель смотрит на ошибки и подкручивает вес €/м² к реальному рынку (~2 450 €/м²).</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;">
+            <button id="btn-train-step" class="btn" type="button">Шаг обучения (+1 эпоха)</button>
+            <button id="btn-train-reset" class="btn secondary" type="button">Сбросить в случайные веса</button>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><div class="k">Эпоха</div><div class="v mono" id="t-epoch">0</div></div>
+            <div class="stat"><div class="k">Текущий вес w₁</div><div class="v mono" id="t-weight">900 €/м²</div></div>
+            <div class="stat"><div class="k">Средняя ошибка (Loss)</div><div class="v mono" id="t-loss">85 250 €</div></div>
+            <div class="stat"><div class="k">Статус весов</div><div class="v" id="t-status" style="color:#fbbf24;">Меняются</div></div>
+          </div>
+          <div class="bar-wrap" style="margin-top:14px;"><div id="loss-bar" class="bar-fill" style="width:92%; background:#f43f5e;"></div></div>
+        </div>
+
+        <div class="card">
+          <h2>Этап 2: Inference (замороженные веса в работе)</h2>
+          <p class="subtitle">Зафиксируйте обученные веса — теперь любой новый запрос считается за один прямой проход без переобучения.</p>
+          <div style="display:flex; gap:8px; align-items:center; margin:12px 0;">
+            <button id="btn-freeze" class="btn secondary" type="button">🔒 Заморозить веса</button>
+            <button id="btn-infer" class="btn" type="button">Выполнить Inference (62 м²)</button>
+          </div>
+          <div class="formula-box mono" id="infer-log">Нажмите «Выполнить Inference», чтобы увидеть скорость и результат...</div>
+          <div class="stat-grid">
+            <div class="stat"><div class="k">Время обучения</div><div class="v">недели · GPU-кластер</div></div>
+            <div class="stat"><div class="k">Время инференса</div><div class="v" style="color:#34d399;">~12 мс · доли цента</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GLOBE & PARAMETERS -->
+    <section id="tab-globe" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Масштаб «глобуса» = количество параметров</h2>
+          <input id="s-scale" type="range" min="0" max="3" step="1" value="1" />
+          <div class="row" style="margin-top:6px; color:#94a3b8;">
+            <span>393 (микро)</span><span>7B (компакт)</span><span>70B (рабочая)</span><span>1T (флагман)</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><div class="k">Параметры (веса)</div><div class="v mono" id="g-params">7 000 000 000</div></div>
+            <div class="stat"><div class="k">Размер файла весов</div><div class="v mono" id="g-size">~14 ГБ</div></div>
+            <div class="stat"><div class="k">Железо для запуска</div><div class="v" id="g-hw">Ноутбук / 1 GPU (16+ ГБ)</div></div>
+            <div class="stat"><div class="k">Скорость и стоимость</div><div class="v" id="g-cost">Быстро и дёшево</div></div>
+          </div>
+          <p class="subtitle" id="g-desc" style="margin-top:12px;"></p>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <h3>Детализация модели Земли (глобус)</h3>
+          <svg id="globe-svg" viewBox="0 0 240 240" width="220" height="220">
+            <circle cx="120" cy="120" r="96" fill="#162238" stroke="#38bdf8" stroke-width="2.5"/>
+            <g id="globe-grid" stroke="#38bdf8" stroke-opacity="0.3" fill="none"></g>
+            <g id="globe-dots" fill="#34d399"></g>
+          </svg>
+          <div class="mono" id="g-detail-lbl" style="font-size:12px; color:#94a3b8; margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Tab switcher
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Tab 1: Weights calculator
+    let probabilistic = true;
+    const ids = ['s-area', 'w-area', 's-dist', 'w-dist', 's-reno', 'w-reno'];
+    function updatePrice() {
+      const area = +document.getElementById('s-area').value;
+      const wArea = +document.getElementById('w-area').value;
+      const dist = +document.getElementById('s-dist').value;
+      const wDist = +document.getElementById('w-dist').value;
+      const reno = +document.getElementById('s-reno').value;
+      const wReno = +document.getElementById('w-reno').value;
+      const bias = 25000;
+
+      document.getElementById('v-area').textContent = area;
+      document.getElementById('vw-area').textContent = wArea;
+      document.getElementById('v-dist').textContent = dist;
+      document.getElementById('vw-dist').textContent = wDist;
+      document.getElementById('v-reno').textContent = reno;
+      document.getElementById('vw-reno').textContent = wReno;
+
+      const total = area * wArea + dist * wDist + reno * wReno + bias;
+      const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' €';
+      document.getElementById('price-out').textContent = fmt(total);
+
+      const badge = document.getElementById('mode-badge');
+      const rangeOut = document.getElementById('range-out');
+      if (probabilistic) {
+        badge.textContent = 'Вероятностная оценка · диапазон ±7%';
+        badge.className = 'pill';
+        rangeOut.textContent = `Ожидаемый коридор: ${fmt(total * 0.93)} – ${fmt(total * 1.07)} (confidence 86%)`;
+      } else {
+        badge.textContent = 'Детерминированное правило · 100% повторяемо';
+        badge.className = 'pill amber';
+        rangeOut.textContent = 'Без разброса: один и тот же вход всегда даёт ровно эту цифру';
+      }
+
+      document.getElementById('formula-out').textContent =
+        `ŷ = (${area} × ${wArea}) + (${dist} × ${wDist}) + (${reno} × ${wReno}) + ${bias} = ${fmt(total)}`;
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', updatePrice));
+    document.getElementById('toggle-mode').addEventListener('click', (e) => {
+      probabilistic = !probabilistic;
+      e.target.textContent = probabilistic ? 'Вероятностный (ML)' : 'Детерминированный (правило)';
+      updatePrice();
+    });
+    updatePrice();
+
+    // Tab 2: Training vs Inference
+    const targetWeight = 2450;
+    let epoch = 0;
+    let currentWeight = 900;
+    let frozen = false;
+    function renderTrain() {
+      const loss = Math.abs(targetWeight - currentWeight) * 55;
+      document.getElementById('t-epoch').textContent = epoch;
+      document.getElementById('t-weight').textContent = Math.round(currentWeight) + ' €/м²';
+      document.getElementById('t-loss').textContent = Math.round(loss).toLocaleString('ru-RU') + ' €';
+      const pct = Math.min(100, Math.max(6, Math.round((loss / 85250) * 100)));
+      const bar = document.getElementById('loss-bar');
+      bar.style.width = pct + '%';
+      bar.style.background = pct < 25 ? '#10b981' : (pct < 55 ? '#f59e0b' : '#f43f5e');
+      const st = document.getElementById('t-status');
+      st.textContent = frozen ? '🔒 Заморожены' : 'Меняются при обучении';
+      st.style.color = frozen ? '#34d399' : '#fbbf24';
+    }
+    document.getElementById('btn-train-step').addEventListener('click', () => {
+      if (frozen) return;
+      epoch += 1;
+      currentWeight += (targetWeight - currentWeight) * 0.38;
+      renderTrain();
+    });
+    document.getElementById('btn-train-reset').addEventListener('click', () => {
+      frozen = false;
+      epoch = 0;
+      currentWeight = 900;
+      document.getElementById('btn-train-step').disabled = false;
+      document.getElementById('btn-freeze').textContent = '🔒 Заморозить веса';
+      renderTrain();
+    });
+    document.getElementById('btn-freeze').addEventListener('click', (e) => {
+      frozen = !frozen;
+      document.getElementById('btn-train-step').disabled = frozen;
+      e.target.textContent = frozen ? '🔓 Разморозить для обучения' : '🔒 Заморозить веса';
+      renderTrain();
+    });
+    document.getElementById('btn-infer').addEventListener('click', () => {
+      const est = Math.round(62 * currentWeight + 42000);
+      document.getElementById('infer-log').textContent =
+        `[Inference · 11 мс] Вход: 62 м² × ${Math.round(currentWeight)} €/м² + 42 000 € → Прогноз: ${est.toLocaleString('ru-RU')} € (веса не изменились)`;
+    });
+    renderTrain();
+
+    // Tab 3: Globe & parameters
+    const scales = [
+      {
+        params: '393', size: '~2 КБ', hw: 'Любой процессор / браузер',
+        cost: 'Мгновенно · бесплатно', grid: 2, dots: 8,
+        desc: 'Простая регрессия (например, оценка квартиры по 4 признакам). Как карманный глобус без названий стран — но решает свою задачу идеально.'
+      },
+      {
+        params: '7B (7 млрд)', size: '~14 ГБ (или 4 ГБ q4)', hw: 'Ноутбук (Mac M-серии) / 1 GPU',
+        cost: 'Очень быстро · дёшево', grid: 5, dots: 24,
+        desc: 'Компактная языковая или vision-модель. Отлично подходит для классификации, извлечения полей и типовых ответов.'
+      },
+      {
+        params: '70B (70 млрд)', size: '~140 ГБ', hw: 'Выделенный сервер с 2–4 GPU',
+        cost: 'Средняя скорость и цена', grid: 9, dots: 52,
+        desc: 'Рабочая «лошадка» для сложной бизнес-логики, аналитики документов и агентных цепочек.'
+      },
+      {
+        params: '1T+ (> 1 триллиона)', size: '~2 ТБ', hw: 'Облачный дата-центр (API)',
+        cost: 'Медленнее и дороже всех', grid: 14, dots: 96,
+        desc: 'Флагманская модель (уровень frontier LLM). Максимальная детализация «глобуса» для сложных рассуждений, кода и архитектуры.'
+      }
+    ];
+    function renderGlobe(idx) {
+      const s = scales[idx];
+      document.getElementById('g-params').textContent = s.params;
+      document.getElementById('g-size').textContent = s.size;
+      document.getElementById('g-hw').textContent = s.hw;
+      document.getElementById('g-cost').textContent = s.cost;
+      document.getElementById('g-desc').textContent = s.desc;
+      document.getElementById('g-detail-lbl').textContent = `Сетка ${s.grid}×${s.grid} · ${s.dots} опорных точек`;
+
+      const gridEl = document.getElementById('globe-grid');
+      const dotsEl = document.getElementById('globe-dots');
+      gridEl.innerHTML = '';
+      dotsEl.innerHTML = '';
+
+      for (let i = 1; i < s.grid; i++) {
+        const t = -90 + (180 * i) / s.grid;
+        const y = 120 + (t / 90) * 90;
+        const rx = Math.sqrt(Math.max(0, 96 * 96 - (y - 120) * (y - 120)));
+        const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        l.setAttribute('x1', 120 - rx); l.setAttribute('x2', 120 + rx);
+        l.setAttribute('y1', y); l.setAttribute('y2', y);
+        gridEl.appendChild(l);
+
+        const e = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+        e.setAttribute('cx', 120); e.setAttribute('cy', 120);
+        e.setAttribute('rx', Math.max(4, (rx * 0.95) * (i / s.grid)));
+        e.setAttribute('ry', 96);
+        gridEl.appendChild(e);
+      }
+      for (let d = 0; d < s.dots; d++) {
+        const angle = d * 2.39996;
+        const rad = 82 * Math.sqrt((d + 0.5) / s.dots);
+        const cx = 120 + rad * Math.cos(angle);
+        const cy = 120 + rad * Math.sin(angle);
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', cx.toFixed(1));
+        c.setAttribute('cy', cy.toFixed(1));
+        c.setAttribute('r', idx === 0 ? '4.5' : (idx === 1 ? '3.2' : '2.2'));
+        dotsEl.appendChild(c);
+      }
+    }
+    document.getElementById('s-scale').addEventListener('input', e => renderGlobe(+e.target.value));
+    renderGlobe(1);
+  </script>
+</body>
+</html>

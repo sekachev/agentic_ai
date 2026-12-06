@@ -1,195 +1,169 @@
 {
   "nodes": [
     {
-      "id": "m1p1-title",
+      "id": "title",
       "type": "text",
       "x": 0,
-      "y": -40,
-      "width": 1000,
-      "height": 320,
-      "text": "# Модуль 01 · Пара 1\n\n## Знакомство и обзор курса\n\n**5-й поток (`AI - 2026-05`)** — Автоматизация бизнес-процессов с помощью ИИ-агентов\n\n- **Старт:** понедельник, 07.12.2026, 09:00 · Площадь Свободы 2\n- **Объём:** 10 модулей × (6 ак. ч. в классе + 6 ак. ч. самостоятельной работы) = 120 ак. ч."
+      "y": 0,
+      "width": 860,
+      "height": 420,
+      "color": "6",
+      "text": "# Модуль 01 · Пара 1\n\n## Знакомство и обзор курса\n\n**5-й поток (`AI - 2026-05`) · Автоматизация бизнес-процессов с ИИ-агентами**\n\n07.12.2026, 09:00 · Площадь Свободы 2"
     },
     {
-      "id": "m1p1-instructor",
+      "id": "start_plan",
       "type": "text",
       "x": 0,
-      "y": 360,
-      "width": 720,
-      "height": 340,
-      "text": "## Кто ведёт курс\n\n#### Николай Секачев (`@sekachev`)\n\n- **Бэкграунд:** астрофизика, юриспруденция, MBA.\n- **Опыт:** 25 лет в бизнесе и инвестициях.\n- **Преподавание:** Stockholm School of Economics (Riga).\n- **Признание:** Visionary of the Year 2025 (Baltic Business Club).\n- **Экспертиза:** Agentic AI трансформация и стратегический консалтинг."
+      "y": 580,
+      "width": 860,
+      "height": 440,
+      "color": "5",
+      "text": "# О чём будем говорить\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Знакомство</strong><br><span style=\"color:#94a3b8;\">О преподавателе и о каждом из вас</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Формат и расписание</strong><br><span style=\"color:#94a3b8;\">10 модулей, ритм, даты и праздники</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Философия курса</strong><br><span style=\"color:#94a3b8;\">От чат-бота к рабочим системам</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>4. Карта тем и проект</strong><br><span style=\"color:#94a3b8;\">Маршрут от основ до защиты диплома</span></div></div>"
     },
     {
-      "id": "m1p1-meet",
-      "type": "text",
-      "x": 820,
-      "y": 360,
-      "width": 720,
-      "height": 340,
-      "text": "## Давайте знакомиться!\n\n- Расскажите коротко о себе, компании и вашей роли.\n- Какими AI-инструментами уже пользуетесь и как часто?\n- Какая рабочая задача или рутина сейчас «болит» сильнее всего?\n- Что хотите автоматизировать в качестве собственного итогового проекта?"
-    },
-    {
-      "id": "m1p1-format",
-      "type": "text",
-      "x": 820,
-      "y": 780,
-      "width": 720,
-      "height": 360,
-      "text": "## Формат и расписание\n\n- **10 модулей:** 6 ак. ч. в классе (3 пары) + 6 ак. ч. самостоятельной работы.\n- **Ритм:** 2 раза в неделю — обсудим и зафиксируем удобные дни (предварительно **пн / чт**) и паузу на праздники.\n- **Практика в каждом модуле:** от первых прототипов к собственному рабочему проекту.\n- **Финал:** консультация по проекту и защита диплома перед группой."
-    },
-    {
-      "id": "m1p1-philosophy",
+      "id": "topic_1",
       "type": "text",
       "x": 0,
-      "y": 780,
-      "width": 720,
-      "height": 360,
-      "text": "## Философия курса\n\n- **«Удочка, а не рыба»:** модели и интерфейсы обновляются каждые пару месяцев, инженерные принципы остаются.\n- **От пользователя чат-бота к создателю систем:** учимся строить веб-сервисы, боты, интеграции и агентные контуры.\n- **Бизнес-фокус:** автоматизируем конкретные процессы с измеримой экономией времени и понятным ROI.\n- **Осознанный контроль:** понимаем, где нужен жёсткий код, а где — вероятностный ИИ."
+      "y": 1440,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 1. Знакомство"
     },
     {
-      "id": "m1p1-neurokool-link",
+      "id": "topic_1_child_01",
+      "type": "text",
+      "x": 0,
+      "y": 1820,
+      "width": 860,
+      "height": 580,
+      "color": "2",
+      "text": "# Николай Секачев (`@sekachev`)\n\n<div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>Глава ИИ-офиса</strong><br><span style=\"color:#94a3b8;\">> 3 000 сотрудников</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>4 страны</strong><br><span style=\"color:#94a3b8;\">TAM ~200 млн человек</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>25 лет опыта</strong><br><span style=\"color:#94a3b8;\">Бизнес и инвестиции</span></div></div>\n\n- Руководжу ИИ-офисом крупной компании на 4 конкурентных рынках: внедрение агентов, ИИ-сервисы и обучение команд.\n- Путь: **Магадан → астрофизика, юриспруденция, MBA → бизнес и AI**.\n- Stockholm School of Economics (Riga) · Visionary of the Year 2025."
+    },
+    {
+      "id": "topic_1_child_02",
+      "type": "text",
+      "x": 1040,
+      "y": 1820,
+      "width": 860,
+      "height": 580,
+      "color": "2",
+      "text": "# Давайте знакомиться!\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Кто вы</strong><br><span style=\"color:#94a3b8;\">Компания, роль, сфера задач</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Текущий опыт</strong><br><span style=\"color:#94a3b8;\">Какой ИИ уже используете?</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Главная боль</strong><br><span style=\"color:#94a3b8;\">Какая рутина отнимает время?</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>4. Идея проекта</strong><br><span style=\"color:#94a3b8;\">Что хотите автоматизировать к финалу?</span></div></div>"
+    },
+    {
+      "id": "topic_2",
+      "type": "text",
+      "x": 0,
+      "y": 2900,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 2. Формат, расписание и философия"
+    },
+    {
+      "id": "topic_2_child_01",
+      "type": "text",
+      "x": 0,
+      "y": 3280,
+      "width": 860,
+      "height": 540,
+      "color": "3",
+      "text": "# Формат 5-го потока\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>10 модулей</strong><br><span style=\"color:#94a3b8;\">6 ак. ч. в классе + 6 дома</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>120 ак. часов</strong><br><span style=\"color:#94a3b8;\">С итоговым проектом и защитой</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>3 пары за встречу</strong><br><span style=\"color:#94a3b8;\">Старт в 09:00 · Площадь Свободы 2</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>Ритм 2× в неделю</strong><br><span style=\"color:#94a3b8;\">Предварительно пн / чт + праздники</span></div></div>\n\n- Согласуем точный календарь до защиты прямо сейчас."
+    },
+    {
+      "id": "topic_2_child_02",
+      "type": "text",
+      "x": 1040,
+      "y": 3280,
+      "width": 860,
+      "height": 540,
+      "color": "3",
+      "text": "# Философия курса\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>Удочка, а не рыба</strong><br><span style=\"color:#94a3b8;\">Инструменты меняются, инженерные принципы остаются</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>Создатель систем</strong><br><span style=\"color:#94a3b8;\">От промптов в чате к сайтам, ботам, БД и агентам</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>Фокус на бизнес</strong><br><span style=\"color:#94a3b8;\">Реальная задача вашей компании и измеримый эффект</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>Контроль и границы</strong><br><span style=\"color:#94a3b8;\">Понимаем, где нужен жёсткий код, а где — ИИ</span></div></div>"
+    },
+    {
+      "id": "topic_2_child_03",
       "type": "link",
-      "x": 0,
-      "y": 1220,
-      "width": 720,
-      "height": 320,
+      "x": 2080,
+      "y": 3280,
+      "width": 860,
+      "height": 540,
       "url": "https://neurokool.ee/programs/ariprotsesside-automatiseerimine/"
     },
     {
-      "id": "m1p1-map-intro",
-      "type": "text",
-      "x": 820,
-      "y": 1220,
-      "width": 720,
-      "height": 320,
-      "text": "## Карта тем курса\n\n- Закрываем все ключевые темы программы за **10 встреч**.\n- Начинаем с **Модуля 01**; остальные темы распределяем по модулям 02–10 гибко, под темп и задачи группы.\n- Ниже — последовательный маршрут знаний, который мы пройдём от основ ИИ до защиты диплома."
-    },
-    {
-      "id": "topic-01",
+      "id": "topic_3",
       "type": "text",
       "x": 0,
-      "y": 1640,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 1 (Модуль 01) · Основы ИИ и ML\n\n- Терминология: AI, ML, нейросети, LLM, агенты.\n- Детерминированные vs вероятностные алгоритмы (`yolo.sekachev.ee`).\n- Модели ML: обучение и инференс, архитектура + веса, параметры и аналогия с глобусом."
+      "y": 4320,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 3. Карта тем курса"
     },
     {
-      "id": "topic-02",
-      "type": "text",
-      "x": 780,
-      "y": 1760,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 2 · Языковые модели (LLM) и агенты\n\n- Как работают LLM: токены, контекстное окно, системные инструкции.\n- Возможности, ограничения, галлюцинации и выбор модели под задачу.\n- Переход от одиночного запроса к циклу агента: модель + память + инструменты."
-    },
-    {
-      "id": "topic-03",
+      "id": "topic_3_child_01",
       "type": "text",
       "x": 0,
-      "y": 2080,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 3 · Harness и обвязки: Codex, Claude Code, Antigravity\n\n- Как устроен agent harness: контекст, файлы, терминал и проверка результата.\n- Практика разработки с Codex, Claude Code и Antigravity.\n- Автономные ассистенты Hermes и OpenClaw: навыки, расписания и границы прав."
+      "y": 4700,
+      "width": 860,
+      "height": 540,
+      "color": "4",
+      "text": "# Этап 1 · Фундамент и агенты\n\n- **Основы ИИ и ML** *(Модуль 01)*: терминология, детерминированный vs вероятностный подход, устройство моделей.\n- **Языковые модели (LLM) и агенты:** токены, контекст, инструкции, инструменты и цикл агента.\n- **Harness и обвязки:** Codex, Claude Code, Antigravity (+ автономные ассистенты Hermes и OpenClaw)."
     },
     {
-      "id": "topic-04",
+      "id": "topic_3_child_02",
       "type": "text",
-      "x": 780,
-      "y": 2200,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 4 · Git и GitHub *(отдельная пара)*\n\n- Зачем нужен контроль версий при работе с AI-агентами.\n- Репозитории, коммиты, ветки, откат ошибок и история изменений.\n- Работа с GitHub: синхронизация проектов и безопасный рабочий цикл."
+      "x": 1040,
+      "y": 4700,
+      "width": 860,
+      "height": 540,
+      "color": "4",
+      "text": "# Этап 2 · Разработка и защита\n\n- **Git и GitHub** *(отдельная пара)*: контроль версий, ветки, откат ошибок и командная работа.\n- **Веб-сайты, VPS и деплой:** статика, Linux/SSH, домены, DNS и публикация.\n- **От статики к динамике:** веб-приложения, бэкенд и базы данных.\n- **Безопасность приложений** *(отдельная пара)*: секреты, права доступа, лимиты и защита данных."
     },
     {
-      "id": "topic-05",
+      "id": "topic_3_child_03",
       "type": "text",
-      "x": 0,
-      "y": 2520,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 5 · Веб-сайты (статика), хостинг, VPS и деплой\n\n- Создание статичных сайтов и интерфейсов с помощью AI.\n- Как устроен хостинг, VPS-сервер, Linux, SSH, домены и DNS.\n- Публикация рабочего сайта в интернет, HTTPS и обновления."
+      "x": 2080,
+      "y": 4700,
+      "width": 860,
+      "height": 540,
+      "color": "4",
+      "text": "# Этап 3 · Интеграции и процессы\n\n- **Диалоговые интерфейсы, боты и API:** Telegram-боты, webhooks, авторизация и подключение внешних сервисов.\n- **Организация, автоматизация и трансформация бизнес-процессов:** декомпозиция на триггеры и правила, обработка сбоев, human-in-the-loop и перестройка работы команды."
     },
     {
-      "id": "topic-06",
+      "id": "topic_3_child_04",
       "type": "text",
-      "x": 780,
-      "y": 2640,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 6 · От статики к динамике: бэкенд и базы данных\n\n- Чем статичный сайт отличается от динамического веб-приложения.\n- Роль бэкенда, серверных сервисов и сохранения состояния.\n- Базы данных, таблицы, связи, основы SQL и обработка информации."
+      "x": 3120,
+      "y": 4700,
+      "width": 860,
+      "height": 540,
+      "color": "4",
+      "text": "# Этап 4 · Мультимодальность и защита\n\n- **Документооборот, базы знаний и Vision:** OCR, извлечение данных, поиск (RAG) и генерация изображений.\n- **Голос, телефония, анимация и видео:** STT/TTS, голосовые агенты и видеоконтент.\n- **Консультация и защита диплома:** проверка сценариев, безопасности, ROI и живая демонстрация проекта."
     },
     {
-      "id": "topic-07",
-      "type": "text",
-      "x": 0,
-      "y": 2960,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 7 · Безопасность приложений *(отдельная пара)*\n\n- Хранение секретов и API-ключей (`.env`), почему ключи нельзя светить в коде.\n- Аутентификация, права доступа и защита персональных данных.\n- Лимиты, контроль расходов на LLM и типовые уязвимости AI-приложений."
-    },
-    {
-      "id": "topic-08",
-      "type": "text",
-      "x": 780,
-      "y": 3080,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 8 · Диалоговые интерфейсы, боты и API\n\n- Проектирование диалоговых интерфейсов и Telegram-ботов.\n- Как устроены API, авторизация, JSON-обмен и webhooks.\n- Подключение внешних сервисов: CRM, почта, календари и AI-модели."
-    },
-    {
-      "id": "topic-09",
+      "id": "end",
       "type": "text",
       "x": 0,
-      "y": 3400,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 9 · Организация, автоматизация и трансформация бизнес-процессов\n\n- Декомпозиция процессов: триггеры, условия, ретраи и human-in-the-loop.\n- Полный цикл внедрения: **Организация → Автоматизация → Трансформация**.\n- Переход от разрозненных скриптов к управляемым процессам компании."
-    },
-    {
-      "id": "topic-10",
-      "type": "text",
-      "x": 780,
-      "y": 3520,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 10 · Документооборот, базы знаний, СППР и Vision\n\n- Автоматизация документооборота и извлечение структурных данных.\n- Базы знаний, поиск (RAG) и системы поддержки принятия решений (СППР).\n- Vision-модели, OCR и генерация изображений для рабочих задач."
-    },
-    {
-      "id": "topic-11",
-      "type": "text",
-      "x": 0,
-      "y": 3840,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 11 · Голос, телефония, анимация и видео\n\n- Распознавание речи (STT), синтез речи (TTS) и голосовые функции.\n- Подключение телефонии и сценарии голосовых ассистентов.\n- Работа с анимацией и генерацией/сборкой видеоконтента."
-    },
-    {
-      "id": "topic-12",
-      "type": "text",
-      "x": 780,
-      "y": 3960,
-      "width": 680,
-      "height": 300,
-      "text": "### Тема 12 · Консультация и защита диплома\n\n- Предзащитная консультация: проверка сценариев, безопасности и экономики.\n- Подготовка пользовательской инструкции и живой демонстрации.\n- Защита итогового проекта, обратная связь и план внедрения."
+      "y": 5740,
+      "width": 860,
+      "height": 480,
+      "color": "5",
+      "text": "# Ключевые takeaways · Пара 1\n\n- **10 модулей (6+6 ак. ч.):** темп и порядок тем адаптируем под реальные задачи группы.\n- **Главная цель:** не просто изучить инструменты, а довести свой бизнес-процесс до работающей защиты.\n- **Договорённость сейчас:** фиксируем учебные дни недели и график праздников.\n- **Дальше (Пара 2):** разбираемся, что такое ИИ и чем он отличается от обычного кода."
     }
   ],
   "edges": [
-    { "id": "e1", "fromNode": "m1p1-title", "fromSide": "bottom", "toNode": "m1p1-instructor", "toSide": "top" },
-    { "id": "e2", "fromNode": "m1p1-instructor", "fromSide": "right", "toNode": "m1p1-meet", "toSide": "left" },
-    { "id": "e3", "fromNode": "m1p1-meet", "fromSide": "bottom", "toNode": "m1p1-format", "toSide": "top" },
-    { "id": "e4", "fromNode": "m1p1-format", "fromSide": "left", "toNode": "m1p1-philosophy", "toSide": "right" },
-    { "id": "e5", "fromNode": "m1p1-philosophy", "fromSide": "bottom", "toNode": "m1p1-neurokool-link", "toSide": "top" },
-    { "id": "e6", "fromNode": "m1p1-neurokool-link", "fromSide": "right", "toNode": "m1p1-map-intro", "toSide": "left" },
-    { "id": "e7", "fromNode": "m1p1-map-intro", "fromSide": "bottom", "toNode": "topic-01", "toSide": "top" },
-    { "id": "e8", "fromNode": "topic-01", "fromSide": "right", "toNode": "topic-02", "toSide": "top" },
-    { "id": "e9", "fromNode": "topic-02", "fromSide": "bottom", "toNode": "topic-03", "toSide": "right" },
-    { "id": "e10", "fromNode": "topic-03", "fromSide": "right", "toNode": "topic-04", "toSide": "top" },
-    { "id": "e11", "fromNode": "topic-04", "fromSide": "bottom", "toNode": "topic-05", "toSide": "right" },
-    { "id": "e12", "fromNode": "topic-05", "fromSide": "right", "toNode": "topic-06", "toSide": "top" },
-    { "id": "e13", "fromNode": "topic-06", "fromSide": "bottom", "toNode": "topic-07", "toSide": "right" },
-    { "id": "e14", "fromNode": "topic-07", "fromSide": "right", "toNode": "topic-08", "toSide": "top" },
-    { "id": "e15", "fromNode": "topic-08", "fromSide": "bottom", "toNode": "topic-09", "toSide": "right" },
-    { "id": "e16", "fromNode": "topic-09", "fromSide": "right", "toNode": "topic-10", "toSide": "top" },
-    { "id": "e17", "fromNode": "topic-10", "fromSide": "bottom", "toNode": "topic-11", "toSide": "right" },
-    { "id": "e18", "fromNode": "topic-11", "fromSide": "right", "toNode": "topic-12", "toSide": "top" }
+    { "id": "e01", "fromNode": "title", "fromSide": "bottom", "toNode": "start_plan", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e02", "fromNode": "start_plan", "fromSide": "bottom", "toNode": "topic_1", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e03", "fromNode": "topic_1", "fromSide": "left", "toNode": "topic_2", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e04", "fromNode": "topic_2", "fromSide": "left", "toNode": "topic_3", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e05", "fromNode": "topic_3", "fromSide": "left", "toNode": "end", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e06", "fromNode": "topic_1", "fromSide": "bottom", "toNode": "topic_1_child_01", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e07", "fromNode": "topic_1_child_01", "fromSide": "right", "toNode": "topic_1_child_02", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e08", "fromNode": "topic_2", "fromSide": "bottom", "toNode": "topic_2_child_01", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e09", "fromNode": "topic_2_child_01", "fromSide": "right", "toNode": "topic_2_child_02", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e10", "fromNode": "topic_2_child_02", "fromSide": "right", "toNode": "topic_2_child_03", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e11", "fromNode": "topic_3", "fromSide": "bottom", "toNode": "topic_3_child_01", "toSide": "top", "toEnd": "arrow" },
+    { "id": "e12", "fromNode": "topic_3_child_01", "fromSide": "right", "toNode": "topic_3_child_02", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e13", "fromNode": "topic_3_child_02", "fromSide": "right", "toNode": "topic_3_child_03", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e14", "fromNode": "topic_3_child_03", "fromSide": "right", "toNode": "topic_3_child_04", "toSide": "left", "toEnd": "arrow" }
   ]
 }
