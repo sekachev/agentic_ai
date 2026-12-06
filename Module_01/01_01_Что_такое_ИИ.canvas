@@ -1,33 +1,357 @@
 {
-	"nodes":[
-		{"id":"title","type":"text","x":0,"y":0,"width":860,"height":400,"color":"6","text":"# Модуль 01 · Часть 2\n\n## Что такое ИИ? Терминология и природа алгоритмов\n\n**Главное различие курса:** детерминированные vs вероятностные алгоритмы"},
-		{"id":"start_plan","type":"text","x":0,"y":560,"width":860,"height":540,"color":"5","text":"# О чём будем говорить\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Терминология без путаницы</strong> — нейросеть, модель, инструмент, агент, мультиагенты</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Два типа алгоритмов</strong> — традиционный код vs машинное обучение</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Кейс: цена квартиры</strong> — почему if/else здесь не работает</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>4. Демо на yolo.sekachev.ee</strong> — вероятность на живом видео</div></div>"},
-		{"id":"topic_1","type":"text","x":0,"y":1480,"width":860,"height":240,"color":"6","text":"# 1. Терминология без путаницы"},
-		{"id":"topic_1_child_01","type":"text","x":1200,"y":1310,"width":860,"height":580,"color":"2","text":"# ИИ, нейросеть и модель\n\n**ИИ (AI)** — общее понятие для всех механизмов на базе машинного обучения.\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Нейросеть</strong> — это <em>архитектура</em> (устройство) для моделей ML, а не готовый сервис («нейроночка»)</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Модель</strong> — «заархивированные знания» (архитектура + веса: GPT, Claude, YOLO); сама по себе «без рук»</div></div>"},
-		{"id":"topic_1_child_02","type":"text","x":2240,"y":1310,"width":860,"height":580,"color":"2","text":"# Инструмент, агент и мультиагенты\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>3. Инструмент / приложение</strong> — интерфейс вокруг модели (ChatGPT, NotebookLM, <code>yolo.sekachev.ee</code>)</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>4. Агент</strong> — модель + цель + инструменты (файлы, API, БД) + цикл действий до результата</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>5. Мультиагентная система</strong> — команда агентов с ролями и координацией (например, <code>OpenDevin</code>, <code>OpenClaw</code>, <code>Hermes</code>)</div></div>"},
-		{"id":"topic_1_child_03","type":"text","x":3280,"y":1310,"width":860,"height":580,"color":"2","text":"# Простая аналогия: транспорт\n\n<div style=\"display:flex;flex-direction:column;gap:8px;margin-bottom:12px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:9px;padding:9px 12px;\"><strong>Нейросеть</strong> = Схема мотора <span style=\"color:#94a3b8;\">(архитектура)</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:9px;padding:9px 12px;\"><strong>Модель</strong> = Сам двигатель <span style=\"color:#94a3b8;\">(знания и веса)</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:9px;padding:9px 12px;\"><strong>Инструмент</strong> = Автомобиль <span style=\"color:#94a3b8;\">(ChatGPT, Claude)</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:9px;padding:9px 12px;\"><strong>Агент</strong> = Автопилот <span style=\"color:#94a3b8;\">(доезжает до цели сам)</span></div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:9px;padding:9px 12px;\"><strong>Мультиагенты</strong> = Автопарк + диспетчер <span style=\"color:#94a3b8;\">(команда агентов)</span></div></div>\n\n<details><summary>Вопрос группе: когда говорят «я сделал нейроночку» — что обычно сделали?</summary><p style=\"margin-top:8px;color:#6ee7b7;\">Почти никогда — саму нейросеть или модель с нуля. Обычно собрали <strong>инструмент, бота или агента</strong> поверх готовой модели.</p></details>"},
-		{"id":"topic_2","type":"text","x":0,"y":2480,"width":860,"height":240,"color":"6","text":"# 2. Детерминированные vs вероятностные алгоритмы"},
-		{"id":"topic_2_child_01","type":"text","x":1200,"y":2310,"width":860,"height":580,"color":"3","text":"# Традиционный код vs Машинное обучение\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-bottom:12px;\"><div style=\"background:#1c2436;border:1px solid #38bdf8;border-radius:10px;padding:12px;\"><strong>Традиционный код (детерминированный)</strong><br><span style=\"color:#cbd5e1;\">Данные + Правила (<code>if / else</code>) → 100% один и тот же ответ</span></div><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:12px;\"><strong>Машинное обучение (вероятностный)</strong><br><span style=\"color:#cbd5e1;\">• <em>Обучение:</em> Примеры → закономерности → Модель<br>• <em>Запуск:</em> Новые данные → Модель → Вероятность (%)</span></div></div>\n\n- **Традиционный код:** жёсткие правила (деньги, права, учёт).\n- **Машинное обучение:** когда правил слишком много (текст, фото, голос)."},
-		{"id":"topic_2_child_02","type":"text","x":2240,"y":2310,"width":860,"height":580,"color":"3","text":"# Два подхода рядом\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;\"><div style=\"background:#1c2436;border:1px solid #38bdf8;border-radius:10px;padding:12px;\"><strong>Детерминированный</strong><br><span style=\"color:#cbd5e1;\">• Пишет инженер (if/else)<br>• Повтор 100% одинаков<br>• Ошибка = баг логики<br>• Деньги, БД, права, учёт</span></div><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:12px;\"><strong>Вероятностный (AI)</strong><br><span style=\"color:#cbd5e1;\">• Учится на примерах<br>• Ответ с вероятностью<br>• Ошибка = галлюцинация<br>• Текст, фото, прогнозы</span></div></div>\n\n<details><summary>Мини-проверка: каким слоем списывать оплату с карты?</summary><p style=\"margin-top:8px;color:#fde68a;\">Только детерминированным кодом. ИИ читает счёт, но деньги и права обязаны быть строго детерминированными.</p></details>"},
-		{"id":"topic_3","type":"text","x":0,"y":3480,"width":860,"height":240,"color":"6","text":"# 3. Разбор на примерах: квартира и YOLO"},
-		{"id":"topic_3_child_01","type":"text","x":1200,"y":3310,"width":860,"height":580,"color":"4","text":"# Кейс: предсказание цены квартиры\n\n<svg viewBox=\"0 0 780 200\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"20\" width=\"210\" height=\"150\" rx=\"12\" fill=\"#1e2336\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><text x=\"115\" y=\"48\" fill=\"#67e8f9\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Признаки объекта</text><text x=\"28\" y=\"78\" fill=\"#cbd5e1\" font-size=\"13\">• Площадь: 58 м²</text><text x=\"28\" y=\"100\" fill=\"#cbd5e1\" font-size=\"13\">• Район и инфраструктура</text><text x=\"28\" y=\"122\" fill=\"#cbd5e1\" font-size=\"13\">• Этаж, год дома, ремонт</text><text x=\"28\" y=\"144\" fill=\"#cbd5e1\" font-size=\"13\">• Спрос на рынке сейчас</text><text x=\"244\" y=\"102\" fill=\"#94a3b8\" font-size=\"24\" font-weight=\"700\">→</text><rect x=\"272\" y=\"34\" width=\"230\" height=\"122\" rx=\"12\" fill=\"#261f38\" stroke=\"#a78bfa\" stroke-width=\"1.8\"/><text x=\"387\" y=\"80\" fill=\"#ddd6fe\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">ML-модель (регрессия)</text><text x=\"387\" y=\"106\" fill=\"#94a3b8\" font-size=\"13\" text-anchor=\"middle\">ищет скрытые зависимости</text><text x=\"387\" y=\"126\" fill=\"#94a3b8\" font-size=\"13\" text-anchor=\"middle\">на тысячах прошлых сделок</text><text x=\"524\" y=\"102\" fill=\"#94a3b8\" font-size=\"24\" font-weight=\"700\">→</text><rect x=\"552\" y=\"34\" width=\"218\" height=\"122\" rx=\"12\" fill=\"#163029\" stroke=\"#34d399\" stroke-width=\"1.8\"/><text x=\"661\" y=\"78\" fill=\"#6ee7b7\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\">145 000 €</text><text x=\"661\" y=\"104\" fill=\"#cbd5e1\" font-size=\"13\" text-anchor=\"middle\">Коридор: 138–152 тыс. €</text><text x=\"661\" y=\"128\" fill=\"#94a3b8\" font-size=\"12\" text-anchor=\"middle\">Вероятная оценка, не истина</text></svg>\n\n- Описать все комбинации через `if / else` невозможно — модель учится из статистики."},
-		{"id":"topic_3_child_02","type":"text","x":2240,"y":3310,"width":860,"height":580,"color":"4","text":"# Тот же принцип в зрении: YOLO\n\n<div style=\"display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-bottom:14px;text-align:center;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>Кадр</strong><br><span style=\"color:#94a3b8;font-size:13px;\">матрица пикселей</span></div><div style=\"color:#94a3b8;font-weight:700;\">→</div><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:10px;\"><strong>YOLO</strong><br><span style=\"color:#94a3b8;font-size:13px;\">паттерны формы</span></div><div style=\"color:#94a3b8;font-weight:700;\">→</div><div style=\"background:#163029;border:1px solid #34d399;border-radius:10px;padding:10px;\"><strong style=\"color:#6ee7b7;\">car · 0.91</strong><br><span style=\"color:#94a3b8;font-size:13px;\">рамка + %</span></div></div>\n\n- Модель не знает правила «если 4 колеса — машина».\n- Она ищет статистические паттерны форм и текстур на фото.\n- Рядом с каждым объектом всегда стоит **процент уверенности**.\n- **Живое демо справа →** откроем `yolo.sekachev.ee`."},
-		{"id":"topic_3_child_03","type":"link","x":3280,"y":3310,"width":860,"height":580,"url":"https://yolo.sekachev.ee"},
-		{"id":"end","type":"text","x":0,"y":4280,"width":860,"height":480,"color":"5","text":"# Ключевые takeaways · Часть 2\n\n- **Не валим всё в «нейроночку»:** нейросеть *(архитектура)* ≠ модель *(знания)* ≠ инструмент ≠ агент ≠ мультиагенты.\n- **Детерминированный код** отвечает за надёжность, расчёты, права и БД.\n- **Вероятностный ИИ** берёт нечёткие данные: тексты, изображения, прогнозы.\n- **Дальше (Часть 3):** как модели машинного обучения устроены «под капотом»."}
-	],
-	"edges":[
-		{"id":"e01","fromNode":"title","fromSide":"bottom","toNode":"start_plan","toSide":"top","toEnd":"arrow"},
-		{"id":"e02","fromNode":"start_plan","fromSide":"bottom","toNode":"topic_1","toSide":"top","toEnd":"arrow"},
-		{"id":"e03","fromNode":"topic_1","fromSide":"bottom","toNode":"topic_2","toSide":"top","toEnd":"arrow"},
-		{"id":"e04","fromNode":"topic_2","fromSide":"bottom","toNode":"topic_3","toSide":"top","toEnd":"arrow"},
-		{"id":"e05","fromNode":"topic_3","fromSide":"bottom","toNode":"end","toSide":"top","toEnd":"arrow"},
-		{"id":"e06","fromNode":"topic_1","fromSide":"right","toNode":"topic_1_child_01","toSide":"left","toEnd":"arrow"},
-		{"id":"e07","fromNode":"topic_1_child_01","fromSide":"right","toNode":"topic_1_child_02","toSide":"left","toEnd":"arrow"},
-		{"id":"e07b","fromNode":"topic_1_child_02","fromSide":"right","toNode":"topic_1_child_03","toSide":"left","toEnd":"arrow"},
-		{"id":"e08","fromNode":"topic_2","fromSide":"right","toNode":"topic_2_child_01","toSide":"left","toEnd":"arrow"},
-		{"id":"e09","fromNode":"topic_2_child_01","fromSide":"right","toNode":"topic_2_child_02","toSide":"left","toEnd":"arrow"},
-		{"id":"e11","fromNode":"topic_3","fromSide":"right","toNode":"topic_3_child_01","toSide":"left","toEnd":"arrow"},
-		{"id":"e12","fromNode":"topic_3_child_01","fromSide":"right","toNode":"topic_3_child_02","toSide":"left","toEnd":"arrow"},
-		{"id":"e13","fromNode":"topic_3_child_02","fromSide":"right","toNode":"topic_3_child_03","toSide":"left","toEnd":"arrow"}
-	]
+  "nodes": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 860,
+      "height": 400,
+      "color": "6",
+      "text": "# Модуль 01 · Часть 2\n\n## Что такое ИИ? Терминология и природа алгоритмов\n\n**Опорные определения:** от ML и модели к агентам · детерминированные vs вероятностные алгоритмы"
+    },
+    {
+      "id": "start_plan",
+      "type": "text",
+      "x": 0,
+      "y": 560,
+      "width": 860,
+      "height": 540,
+      "color": "5",
+      "text": "# О чём будем говорить\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Базовая терминология</strong> — ИИ и ML → Модель → Цель модели → Нейросеть</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Прикладной стек</strong> — приложение, агент, мультиагентная система</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Два класса алгоритмов</strong> — детерминированный vs вероятностный</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>4. Практика</strong> — прогноз цены квартиры и живое демо yolo.sekachev.ee</div></div>"
+    },
+    {
+      "id": "topic_1",
+      "type": "text",
+      "x": 0,
+      "y": 1480,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 1. Терминология: ИИ, ML, модель, нейросеть"
+    },
+    {
+      "id": "topic_1_child_01",
+      "type": "text",
+      "x": 1200,
+      "y": 1310,
+      "width": 860,
+      "height": 580,
+      "color": "2",
+      "text": "# ИИ и машинное обучение (ML)\n\n- **ИИ (AI)** на практике — это прежде всего **алгоритмы машинного обучения (ML)**.\n- **Машинное обучение** *(A. Samuel / Google MLCC)* — алгоритмы, извлекающие закономерности из данных без явного программирования правил.\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:10px;\"><div style=\"background:#1c2436;border:1px solid #38bdf8;border-radius:10px;padding:12px;\"><strong>Традиционный код:</strong> Данные + Правила → Ответ</div><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:12px;\"><strong>Машинное обучение:</strong> Данные + Ответы → Модель</div></div>"
+    },
+    {
+      "id": "topic_1_child_02",
+      "type": "text",
+      "x": 2240,
+      "y": 1310,
+      "width": 860,
+      "height": 580,
+      "color": "2",
+      "text": "# Что такое модель\n\n- **Модель** *(Google MLCC / Microsoft AI-900)* — математическая функция `f_θ(x) → ŷ`, параметры (`θ`) которой подобраны при обучении на данных.\n\n<svg viewBox=\"0 0 780 170\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"35\" width=\"210\" height=\"100\" rx=\"12\" fill=\"#1e2336\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><text x=\"115\" y=\"78\" fill=\"#67e8f9\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Вход x</text><text x=\"115\" y=\"104\" fill=\"#cbd5e1\" font-size=\"13\" text-anchor=\"middle\">признаки объекта</text><text x=\"246\" y=\"93\" fill=\"#94a3b8\" font-size=\"26\" font-weight=\"700\">→</text><rect x=\"275\" y=\"25\" width=\"230\" height=\"120\" rx=\"12\" fill=\"#261f38\" stroke=\"#a78bfa\" stroke-width=\"1.8\"/><text x=\"390\" y=\"76\" fill=\"#ddd6fe\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">Модель f_θ(x)</text><text x=\"390\" y=\"104\" fill=\"#94a3b8\" font-size=\"13\" text-anchor=\"middle\">подобранные параметры θ</text><text x=\"531\" y=\"93\" fill=\"#94a3b8\" font-size=\"26\" font-weight=\"700\">→</text><rect x=\"560\" y=\"35\" width=\"210\" height=\"100\" rx=\"12\" fill=\"#163029\" stroke=\"#34d399\" stroke-width=\"1.8\"/><text x=\"665\" y=\"78\" fill=\"#6ee7b7\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">Выход ŷ</text><text x=\"665\" y=\"104\" fill=\"#cbd5e1\" font-size=\"13\" text-anchor=\"middle\">прогноз или P(y|x)</text></svg>\n\n- Модель — это **результат** обучения (сохранённые закономерности), а не сам алгоритм обучения."
+    },
+    {
+      "id": "topic_1_child_03",
+      "type": "text",
+      "x": 3280,
+      "y": 1310,
+      "width": 860,
+      "height": 580,
+      "color": "2",
+      "text": "# Цель модели: обобщение\n\nГлавная цель модели — **обобщение (Generalization)**: точный прогноз на новых, не встречавшихся при обучении данных.\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:10px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Обобщение:</strong> перенос закономерностей на новые кейсы, а не зазубривание</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Минимизация ошибки (Loss):</strong> подбор параметров по отклонению от факта</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Баланс:</strong> не недообучиться (упустить суть) и не переобучиться (запомнить шум)</div></div>"
+    },
+    {
+      "id": "topic_1_child_04",
+      "type": "text",
+      "x": 4320,
+      "y": 1310,
+      "width": 860,
+      "height": 580,
+      "color": "2",
+      "text": "# Архитектура нейросети\n\n- **Нейронная сеть** *(Stanford CS229 / MIT 6.S191)* — **архитектура** модели: вычислительный граф из слоёв искусственных нейронов, задающий класс функций.\n\n<svg viewBox=\"0 0 780 180\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"170\" height=\"140\" rx=\"12\" fill=\"#1e2336\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><text x=\"105\" y=\"48\" fill=\"#67e8f9\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Входной слой (x)</text><circle cx=\"105\" cy=\"78\" r=\"10\" fill=\"#38bdf8\"/><circle cx=\"105\" cy=\"108\" r=\"10\" fill=\"#38bdf8\"/><circle cx=\"105\" cy=\"138\" r=\"10\" fill=\"#38bdf8\"/><path d=\"M 190 78 L 285 65 M 190 78 L 285 115 M 190 108 L 285 65 M 190 108 L 285 115 M 190 138 L 285 115 M 190 138 L 285 145\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"285\" y=\"20\" width=\"210\" height=\"140\" rx=\"12\" fill=\"#261f38\" stroke=\"#a78bfa\" stroke-width=\"1.8\"/><text x=\"390\" y=\"48\" fill=\"#ddd6fe\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Скрытые слои</text><circle cx=\"345\" cy=\"78\" r=\"10\" fill=\"#a78bfa\"/><circle cx=\"345\" cy=\"112\" r=\"10\" fill=\"#a78bfa\"/><circle cx=\"345\" cy=\"144\" r=\"10\" fill=\"#a78bfa\"/><circle cx=\"435\" cy=\"78\" r=\"10\" fill=\"#a78bfa\"/><circle cx=\"435\" cy=\"112\" r=\"10\" fill=\"#a78bfa\"/><circle cx=\"435\" cy=\"144\" r=\"10\" fill=\"#a78bfa\"/><path d=\"M 355 78 L 425 78 M 355 78 L 425 112 M 355 112 L 425 78 M 355 112 L 425 144 M 355 144 L 425 112 M 355 144 L 425 144\" stroke=\"#64748b\" stroke-width=\"1.2\"/><path d=\"M 495 78 L 590 95 M 495 112 L 590 95 M 495 144 L 590 95\" stroke=\"#34d399\" stroke-width=\"1.6\"/><rect x=\"590\" y=\"40\" width=\"170\" height=\"100\" rx=\"12\" fill=\"#163029\" stroke=\"#34d399\" stroke-width=\"1.8\"/><text x=\"675\" y=\"72\" fill=\"#6ee7b7\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Выходной слой (ŷ)</text><circle cx=\"675\" cy=\"108\" r=\"12\" fill=\"#34d399\"/></svg>\n\n- Нейросеть (MLP, CNN, Transformer) — устройство модели, а **не** сервис («нейроночка»)."
+    },
+    {
+      "id": "topic_2",
+      "type": "text",
+      "x": 0,
+      "y": 2480,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 2. Поверх модели: приложение, агент, мультиагенты"
+    },
+    {
+      "id": "topic_2_child_01",
+      "type": "text",
+      "x": 1200,
+      "y": 2310,
+      "width": 860,
+      "height": 580,
+      "color": "3",
+      "text": "# Инструмент и приложение (AI App)\n\n- Сама модель принимает вход и возвращает выход — без интерфейса, памяти и внешних систем.\n- **Приложение / Workflow** *(Anthropic)* — программная обёртка с фиксированным сценарием, заданным в коде.\n\n<svg viewBox=\"0 0 780 130\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"25\" width=\"160\" height=\"80\" rx=\"10\" fill=\"#1e2336\" stroke=\"#38bdf8\" stroke-width=\"1.6\"/><text x=\"90\" y=\"70\" fill=\"#e2e8f0\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Пользователь</text><text x=\"188\" y=\"72\" fill=\"#94a3b8\" font-size=\"22\">→</text><rect x=\"215\" y=\"20\" width=\"210\" height=\"90\" rx=\"10\" fill=\"#1d2233\" stroke=\"#60a5fa\" stroke-width=\"1.6\"/><text x=\"320\" y=\"58\" fill=\"#93c5fd\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Приложение</text><text x=\"320\" y=\"82\" fill=\"#94a3b8\" font-size=\"12\" text-anchor=\"middle\">UI + код + память</text><text x=\"443\" y=\"72\" fill=\"#94a3b8\" font-size=\"22\">→</text><rect x=\"470\" y=\"25\" width=\"150\" height=\"80\" rx=\"10\" fill=\"#261f38\" stroke=\"#a78bfa\" stroke-width=\"1.6\"/><text x=\"545\" y=\"70\" fill=\"#ddd6fe\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Модель</text><text x=\"638\" y=\"72\" fill=\"#94a3b8\" font-size=\"22\">→</text><rect x=\"665\" y=\"25\" width=\"105\" height=\"80\" rx=\"10\" fill=\"#163029\" stroke=\"#34d399\" stroke-width=\"1.6\"/><text x=\"717\" y=\"70\" fill=\"#6ee7b7\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Ответ</text></svg>\n\n- **Примеры:** ChatGPT, Claude, NotebookLM, `yolo.sekachev.ee`."
+    },
+    {
+      "id": "topic_2_child_02",
+      "type": "text",
+      "x": 2240,
+      "y": 2310,
+      "width": 860,
+      "height": 580,
+      "color": "3",
+      "text": "# ИИ-агент (AI Agent)\n\n- **Агент** *(Anthropic / OpenAI)* — система, где модель сама управляет шагами: выбирает инструменты, оценивает результат и работает в цикле до цели.\n\n<svg viewBox=\"0 0 780 180\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"40\" width=\"135\" height=\"74\" rx=\"10\" fill=\"#1e2336\" stroke=\"#38bdf8\" stroke-width=\"1.6\"/><text x=\"77\" y=\"82\" fill=\"#67e8f9\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Цель</text><text x=\"160\" y=\"84\" fill=\"#94a3b8\" font-size=\"20\">→</text><rect x=\"185\" y=\"30\" width=\"175\" height=\"94\" rx=\"10\" fill=\"#261f38\" stroke=\"#a78bfa\" stroke-width=\"1.8\"/><text x=\"272\" y=\"72\" fill=\"#ddd6fe\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Модель</text><text x=\"272\" y=\"96\" fill=\"#94a3b8\" font-size=\"12\" text-anchor=\"middle\">выбирает шаг</text><text x=\"375\" y=\"84\" fill=\"#94a3b8\" font-size=\"20\">→</text><rect x=\"400\" y=\"30\" width=\"175\" height=\"94\" rx=\"10\" fill=\"#1d2233\" stroke=\"#60a5fa\" stroke-width=\"1.6\"/><text x=\"487\" y=\"72\" fill=\"#93c5fd\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Инструмент</text><text x=\"487\" y=\"96\" fill=\"#94a3b8\" font-size=\"12\" text-anchor=\"middle\">API / файлы / БД</text><text x=\"590\" y=\"84\" fill=\"#94a3b8\" font-size=\"20\">→</text><rect x=\"615\" y=\"40\" width=\"155\" height=\"74\" rx=\"10\" fill=\"#163029\" stroke=\"#34d399\" stroke-width=\"1.6\"/><text x=\"692\" y=\"82\" fill=\"#6ee7b7\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Наблюдение</text><path d=\"M 692 114 L 692 155 L 272 155 L 272 128\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\"/><polygon points=\"272,124 266,134 278,134\" fill=\"#fbbf24\"/><text x=\"482\" y=\"147\" fill=\"#fde68a\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\">Цикл продолжается до достижения цели</text></svg>\n\n- Маршрут действий динамический, не зашит жёстко в код."
+    },
+    {
+      "id": "topic_2_child_03",
+      "type": "text",
+      "x": 3280,
+      "y": 2310,
+      "width": 860,
+      "height": 580,
+      "color": "3",
+      "text": "# Мультиагентная система\n\n- **Мультиагентная система** — несколько специализированных агентов с ролями, отдельным контекстом и координацией (`OpenDevin`, `OpenClaw`, `Hermes`).\n\n<svg viewBox=\"0 0 780 170\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"270\" y=\"10\" width=\"240\" height=\"52\" rx=\"10\" fill=\"#261f38\" stroke=\"#a78bfa\" stroke-width=\"1.8\"/><text x=\"390\" y=\"41\" fill=\"#ddd6fe\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Оркестратор</text><path d=\"M 330 62 L 135 102 M 390 62 L 390 102 M 450 62 L 645 102\" stroke=\"#94a3b8\" stroke-width=\"1.8\" fill=\"none\"/><rect x=\"25\" y=\"102\" width=\"220\" height=\"54\" rx=\"10\" fill=\"#1e2336\" stroke=\"#38bdf8\" stroke-width=\"1.6\"/><text x=\"135\" y=\"134\" fill=\"#67e8f9\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Агент-исследователь</text><rect x=\"280\" y=\"102\" width=\"220\" height=\"54\" rx=\"10\" fill=\"#1d2233\" stroke=\"#60a5fa\" stroke-width=\"1.6\"/><text x=\"390\" y=\"134\" fill=\"#93c5fd\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Агент-разработчик</text><rect x=\"535\" y=\"102\" width=\"220\" height=\"54\" rx=\"10\" fill=\"#163029\" stroke=\"#34d399\" stroke-width=\"1.6\"/><text x=\"645\" y=\"134\" fill=\"#6ee7b7\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\">Агент-проверяющий</text></svg>\n\n<details><summary>Вопрос группе: когда говорят «сделал нейроночку» — что обычно сделали?</summary><p style=\"margin-top:8px;color:#6ee7b7;\">Не архитектуру и не модель с нуля — обычно собрали <strong>приложение, workflow или агента</strong> поверх готовой модели.</p></details>"
+    },
+    {
+      "id": "topic_3",
+      "type": "text",
+      "x": 0,
+      "y": 3480,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 3. Детерминированные и вероятностные алгоритмы"
+    },
+    {
+      "id": "topic_3_child_01",
+      "type": "text",
+      "x": 1200,
+      "y": 3310,
+      "width": 860,
+      "height": 580,
+      "color": "4",
+      "text": "# Детерминированный алгоритм\n\nДля фиксированного входа `x` **всегда** проходит одинаковые шаги и возвращает строго один и тот же выход: `y = f(x)` *(Stanford CS265 / MIT)*.\n\n<div style=\"display:flex;flex-direction:column;gap:9px;margin-top:10px;\"><div style=\"background:#1c2436;border:1px solid #38bdf8;border-radius:10px;padding:11px;\"><strong>1. Воспроизводимость:</strong> x₁ = x₂ ⇒ f(x₁) = f(x₂) на каждом запуске</div><div style=\"background:#1c2436;border:1px solid #38bdf8;border-radius:10px;padding:11px;\"><strong>2. Явная логика:</strong> все правила (if/else, формулы) заданы инженером</div><div style=\"background:#1c2436;border:1px solid #38bdf8;border-radius:10px;padding:11px;\"><strong>3. Нет случайности:</strong> отсутствует сэмплирование и оценка вероятности</div><div style=\"background:#1c2436;border:1px solid #38bdf8;border-radius:10px;padding:11px;\"><strong>4. Природа ошибки:</strong> неверный результат = баг в коде или спецификации</div></div>"
+    },
+    {
+      "id": "topic_3_child_02",
+      "type": "text",
+      "x": 2240,
+      "y": 3310,
+      "width": 860,
+      "height": 580,
+      "color": "4",
+      "text": "# Вероятностный алгоритм (ML)\n\nСтроит оценку по статистике данных и выдаёт **распределение вероятностей** `P(Y | X)` или стохастический выбор *(Stanford CS229 / MIT)*.\n\n<div style=\"display:flex;flex-direction:column;gap:9px;margin-top:10px;\"><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:11px;\"><strong>1. Зависимость от данных:</strong> поведение задано параметрами из выборки</div><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:11px;\"><strong>2. Выход с уверенностью:</strong> прогноз, интервал или распределение P(y | x)</div><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:11px;\"><strong>3. Вариативность:</strong> при сэмплировании повторные запуски могут отличаться</div><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:11px;\"><strong>4. Статистическая ошибка:</strong> оценивается метриками, без 100% гарантии на кейс</div></div>"
+    },
+    {
+      "id": "topic_3_child_03",
+      "type": "text",
+      "x": 3280,
+      "y": 3310,
+      "width": 860,
+      "height": 580,
+      "color": "4",
+      "text": "# Водораздел: формальное сравнение\n\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;\"><div style=\"background:#1c2436;border:1px solid #38bdf8;border-radius:10px;padding:12px;\"><strong>Детерминированный · y = f(x)</strong><br><span style=\"color:#cbd5e1;\">• Правила пишет инженер<br>• Повтор 100% одинаков<br>• Проверка: верно / баг<br>• Область: учёт, права, БД</span></div><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:12px;\"><strong>Вероятностный · P(y | x)</strong><br><span style=\"color:#cbd5e1;\">• Паттерны из данных<br>• Ответ с вероятностью<br>• Проверка: метрики и evals<br>• Область: текст, фото, прогноз</span></div></div>\n\n- **Инженерный принцип:** надёжная система сочетает детерминированный каркас с вероятностной моделью."
+    },
+    {
+      "id": "topic_4",
+      "type": "text",
+      "x": 0,
+      "y": 4480,
+      "width": 860,
+      "height": 240,
+      "color": "6",
+      "text": "# 4. Примеры на практике: регрессия и зрение"
+    },
+    {
+      "id": "topic_4_child_01",
+      "type": "text",
+      "x": 1200,
+      "y": 4310,
+      "width": 860,
+      "height": 580,
+      "color": "2",
+      "text": "# Пример 1: регрессия (цена квартиры)\n\n<svg viewBox=\"0 0 780 200\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"20\" width=\"210\" height=\"150\" rx=\"12\" fill=\"#1e2336\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><text x=\"115\" y=\"48\" fill=\"#67e8f9\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">Признаки x</text><text x=\"28\" y=\"78\" fill=\"#cbd5e1\" font-size=\"13\">• Площадь: 58 м²</text><text x=\"28\" y=\"100\" fill=\"#cbd5e1\" font-size=\"13\">• Район и инфраструктура</text><text x=\"28\" y=\"122\" fill=\"#cbd5e1\" font-size=\"13\">• Этаж, год дома, ремонт</text><text x=\"28\" y=\"144\" fill=\"#cbd5e1\" font-size=\"13\">• Спрос на рынке сейчас</text><text x=\"244\" y=\"102\" fill=\"#94a3b8\" font-size=\"24\" font-weight=\"700\">→</text><rect x=\"272\" y=\"34\" width=\"230\" height=\"122\" rx=\"12\" fill=\"#261f38\" stroke=\"#a78bfa\" stroke-width=\"1.8\"/><text x=\"387\" y=\"80\" fill=\"#ddd6fe\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">ML-модель (регрессия)</text><text x=\"387\" y=\"106\" fill=\"#94a3b8\" font-size=\"13\" text-anchor=\"middle\">обобщает зависимости</text><text x=\"387\" y=\"126\" fill=\"#94a3b8\" font-size=\"13\" text-anchor=\"middle\">на тысячах прошлых сделок</text><text x=\"524\" y=\"102\" fill=\"#94a3b8\" font-size=\"24\" font-weight=\"700\">→</text><rect x=\"552\" y=\"34\" width=\"218\" height=\"122\" rx=\"12\" fill=\"#163029\" stroke=\"#34d399\" stroke-width=\"1.8\"/><text x=\"661\" y=\"78\" fill=\"#6ee7b7\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\">145 000 €</text><text x=\"661\" y=\"104\" fill=\"#cbd5e1\" font-size=\"13\" text-anchor=\"middle\">Коридор: 138–152 тыс. €</text><text x=\"661\" y=\"128\" fill=\"#94a3b8\" font-size=\"12\" text-anchor=\"middle\">Вероятная оценка ŷ</text></svg>\n\n- Десятки взаимосвязанных факторов не описываются `if / else` — модель оценивает цену по статистике прошлых сделок."
+    },
+    {
+      "id": "topic_4_child_02",
+      "type": "text",
+      "x": 2240,
+      "y": 4310,
+      "width": 860,
+      "height": 580,
+      "color": "2",
+      "text": "# Пример 2: детекция объектов (YOLO)\n\n<div style=\"display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-bottom:14px;text-align:center;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:10px;\"><strong>Кадр</strong><br><span style=\"color:#94a3b8;font-size:13px;\">матрица пикселей</span></div><div style=\"color:#94a3b8;font-weight:700;\">→</div><div style=\"background:#261f38;border:1px solid #a78bfa;border-radius:10px;padding:10px;\"><strong>YOLO</strong><br><span style=\"color:#94a3b8;font-size:13px;\">паттерны формы</span></div><div style=\"color:#94a3b8;font-weight:700;\">→</div><div style=\"background:#163029;border:1px solid #34d399;border-radius:10px;padding:10px;\"><strong style=\"color:#6ee7b7;\">car · 0.91</strong><br><span style=\"color:#94a3b8;font-size:13px;\">рамка + P</span></div></div>\n\n- Вход — матрица пикселей; выход — класс, координаты и **вероятность `P(класс | кадр)`**.\n- Смена угла или освещения меняет уверенность — наглядное свойство вероятностного алгоритма.\n- **Живое демо справа →** `yolo.sekachev.ee`."
+    },
+    {
+      "id": "topic_4_child_03",
+      "type": "link",
+      "url": "https://yolo.sekachev.ee",
+      "x": 3280,
+      "y": 4310,
+      "width": 860,
+      "height": 580
+    },
+    {
+      "id": "end",
+      "type": "text",
+      "x": 0,
+      "y": 5280,
+      "width": 860,
+      "height": 480,
+      "color": "5",
+      "text": "# Ключевые takeaways · Часть 2\n\n- **Терминология:** ИИ (ML) → Модель `f_θ(x)` (цель — обобщение) → Нейросеть (архитектура) → Приложение → Агент → Мультиагенты.\n- **Детерминированный алгоритм:** `y = f(x)`, 100% воспроизводимость, явный код — учёт, права, БД.\n- **Вероятностный алгоритм (ML):** `P(y | x)`, обучение на данных — тексты, фото, прогнозы.\n- **Дальше (Часть 3):** устройство модели — модальности, веса, Training vs Inference, квантование."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "fromNode": "title",
+      "fromSide": "bottom",
+      "toNode": "start_plan",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e02",
+      "fromNode": "start_plan",
+      "fromSide": "bottom",
+      "toNode": "topic_1",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e03",
+      "fromNode": "topic_1",
+      "fromSide": "bottom",
+      "toNode": "topic_2",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e04",
+      "fromNode": "topic_2",
+      "fromSide": "bottom",
+      "toNode": "topic_3",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e05",
+      "fromNode": "topic_3",
+      "fromSide": "bottom",
+      "toNode": "topic_4",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e06",
+      "fromNode": "topic_4",
+      "fromSide": "bottom",
+      "toNode": "end",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e07",
+      "fromNode": "topic_1",
+      "fromSide": "right",
+      "toNode": "topic_1_child_01",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e08",
+      "fromNode": "topic_1_child_01",
+      "fromSide": "right",
+      "toNode": "topic_1_child_02",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e09",
+      "fromNode": "topic_1_child_02",
+      "fromSide": "right",
+      "toNode": "topic_1_child_03",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e10",
+      "fromNode": "topic_1_child_03",
+      "fromSide": "right",
+      "toNode": "topic_1_child_04",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e11",
+      "fromNode": "topic_2",
+      "fromSide": "right",
+      "toNode": "topic_2_child_01",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e12",
+      "fromNode": "topic_2_child_01",
+      "fromSide": "right",
+      "toNode": "topic_2_child_02",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e13",
+      "fromNode": "topic_2_child_02",
+      "fromSide": "right",
+      "toNode": "topic_2_child_03",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e14",
+      "fromNode": "topic_3",
+      "fromSide": "right",
+      "toNode": "topic_3_child_01",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e15",
+      "fromNode": "topic_3_child_01",
+      "fromSide": "right",
+      "toNode": "topic_3_child_02",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e16",
+      "fromNode": "topic_3_child_02",
+      "fromSide": "right",
+      "toNode": "topic_3_child_03",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e17",
+      "fromNode": "topic_4",
+      "fromSide": "right",
+      "toNode": "topic_4_child_01",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e18",
+      "fromNode": "topic_4_child_01",
+      "fromSide": "right",
+      "toNode": "topic_4_child_02",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e19",
+      "fromNode": "topic_4_child_02",
+      "fromSide": "right",
+      "toNode": "topic_4_child_03",
+      "toSide": "left",
+      "toEnd": "arrow"
+    }
+  ]
 }
