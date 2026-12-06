@@ -73,7 +73,6 @@ for (const node of nodes) {
       warnings.push(`${node.id}: ${visibleLen} visible chars; shorten if possible (target <= 450)`);
     }
 
-    // Check ASCII fenced blocks <= 60 chars per line
     let inCode = false;
     const lines = text.split(/\r?\n/);
     for (let i = 0; i < lines.length; i += 1) {
@@ -87,7 +86,6 @@ for (const node of nodes) {
       }
     }
 
-    // Check inline HTML/SVG blocks (ignoring inline backtick spans)
     const noInlineCode = text.replace(/`[^`]+`/g, "");
     for (const [openTag, closeTag] of [
       ["<svg", "</svg>"],
@@ -134,15 +132,19 @@ for (const required of ["title", "start_plan", "end"]) {
 if (byId.has("title") && byId.get("title").color !== "6") {
   errors.push("title must use color '6'");
 }
-if (byId.has("start_plan") && byId.get("start_plan").color !== "5") {
-  errors.push("start_plan must use color '5'");
+if (byId.has("start_plan")) {
+  const sp = byId.get("start_plan");
+  if (sp.color !== "5") errors.push("start_plan must use color '5'");
+  if ((sp.text ?? "").includes("grid-template-columns:1fr 1fr")) {
+    errors.push("start_plan must be a vertical 1-column list, not a 2-column grid");
+  }
 }
 if (byId.has("end") && byId.get("end").color !== "5") {
   errors.push("end must use color '5'");
 }
 
-const edgeExists = (fromNode, toNode) =>
-  edges.some((edge) => edge.fromNode === fromNode && edge.toNode === toNode);
+const findEdge = (fromNode, toNode) =>
+  edges.find((edge) => edge.fromNode === fromNode && edge.toNode === toNode);
 
 const topics = nodes
   .filter((node) => /^topic_\d+$/.test(node.id))
@@ -164,8 +166,13 @@ for (let i = 1; i < spine.length; i += 1) {
   const prev = byId.get(spine[i - 1]);
   const curr = byId.get(spine[i]);
   if (!prev || !curr) continue;
-  if (!edgeExists(prev.id, curr.id)) {
+  const edge = findEdge(prev.id, curr.id);
+  if (!edge) {
     errors.push(`missing spine edge: ${prev.id} -> ${curr.id}`);
+  } else if (edge.fromSide !== "bottom" || edge.toSide !== "top") {
+    errors.push(
+      `spine edge ${prev.id} -> ${curr.id} must be bottom -> top (got ${edge.fromSide} -> ${edge.toSide})`,
+    );
   }
   if (curr.y <= prev.y) {
     errors.push(`${curr.id}: spine nodes must move downward`);
@@ -184,29 +191,47 @@ for (const topic of topics) {
   if (children.length > 4) {
     errors.push(`${topic.id}: maximum 4 cards allowed in one horizontal row (got ${children.length})`);
   }
-  if (!edgeExists(topic.id, children[0].id)) {
-    errors.push(`missing child edge: ${topic.id} -> ${children[0].id}`);
+
+  const first = children[0];
+  const firstEdge = findEdge(topic.id, first.id);
+  if (!firstEdge) {
+    errors.push(`missing child edge: ${topic.id} -> ${first.id}`);
+  } else if (firstEdge.fromSide !== "right" || firstEdge.toSide !== "left") {
+    errors.push(
+      `child edge ${topic.id} -> ${first.id} must be right -> left (got ${firstEdge.fromSide} -> ${firstEdge.toSide})`,
+    );
   }
 
-  for (let i = 0; i < children.length; i += 1) {
+  if (first.x < topic.x + topic.width + 180) {
+    errors.push(
+      `${first.id}: first child must sit strictly right of ${topic.id} (x >= ${topic.x + topic.width + 180}, got ${first.x})`,
+    );
+  }
+
+  const topicMidY = topic.y + topic.height / 2;
+  const firstMidY = first.y + first.height / 2;
+  if (Math.abs(firstMidY - topicMidY) > 60) {
+    errors.push(
+      `${first.id}: first child must be vertically centered on ${topic.id} (topic midY=${topicMidY}, child midY=${firstMidY})`,
+    );
+  }
+
+  for (let i = 1; i < children.length; i += 1) {
+    const prev = children[i - 1];
     const child = children[i];
-    if (i === 0) {
-      if (child.x !== 0) errors.push(`${child.id}: first child must be at x === 0 (got ${child.x})`);
-      if (child.y <= topic.y) errors.push(`${child.id}: first child must be below ${topic.id}`);
-    } else {
-      const prev = children[i - 1];
-      if (child.x <= prev.x) errors.push(`${child.id}: horizontal children must move right`);
-      if (Math.abs(child.y - children[0].y) > 40) {
-        errors.push(`${child.id}: must align horizontally with ${children[0].id}`);
-      }
-      if (!edgeExists(prev.id, child.id)) {
-        errors.push(`missing child-chain edge: ${prev.id} -> ${child.id}`);
-      }
+    if (child.x <= prev.x) errors.push(`${child.id}: horizontal children must move right`);
+    if (Math.abs(child.y - first.y) > 40) {
+      errors.push(`${child.id}: must align horizontally with ${first.id}`);
+    }
+    const chainEdge = findEdge(prev.id, child.id);
+    if (!chainEdge) {
+      errors.push(`missing child-chain edge: ${prev.id} -> ${child.id}`);
+    } else if (chainEdge.fromSide !== "right" || chainEdge.toSide !== "left") {
+      errors.push(`child edge ${prev.id} -> ${child.id} must be right -> left`);
     }
   }
 }
 
-// Overlap / spacing check (>= 40px gap between all nodes)
 const margin = 40;
 for (let i = 0; i < nodes.length; i += 1) {
   const a = nodes[i];
@@ -223,7 +248,6 @@ for (let i = 0; i < nodes.length; i += 1) {
   }
 }
 
-// Isolated node check
 const degree = new Map(nodes.map((node) => [node.id, 0]));
 for (const edge of edges) {
   if (degree.has(edge.fromNode)) degree.set(edge.fromNode, degree.get(edge.fromNode) + 1);
