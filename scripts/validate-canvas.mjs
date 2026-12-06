@@ -58,13 +58,26 @@ for (const node of nodes) {
     errors.push(`${node.id}: group nodes are forbidden by AGENTS.md standard`);
   }
 
-  if (node.width !== 860) {
-    warnings.push(`${node.id}: width is ${node.width}, expected 860`);
+  if (node.type === "text" && node.width !== 860) {
+    warnings.push(`${node.id}: text width is ${node.width}, expected 860`);
+  }
+  if ((node.type === "link" || node.type === "file") && node.width < 860) {
+    warnings.push(`${node.id}: ${node.type} width is ${node.width}, expected >= 860`);
   }
 
   if (node.type === "text") {
     const text = node.text ?? "";
     if (!text.trim().startsWith("#")) warnings.push(`${node.id}: text should start with a heading`);
+    if (/(^|[^а-яёa-z0-9_])пар[аыеу]?(?=$|[^а-яёa-z0-9_])/iu.test(text)) {
+      errors.push(`${node.id}: forbidden term "Пара" — use "Часть" instead`);
+    }
+    if (
+      text.includes("grid-template-columns:1fr 1fr") &&
+      /<strong>\s*1\./.test(text) &&
+      /<strong>\s*2\./.test(text)
+    ) {
+      errors.push(`${node.id}: numbered list must use vertical 1-column stack, not 2-column grid`);
+    }
 
     const visibleLen = stripForVisibleLength(text).length;
     if (visibleLen > 750) {
