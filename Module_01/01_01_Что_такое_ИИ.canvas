@@ -18,7 +18,7 @@
       "width": 860,
       "height": 540,
       "color": "5",
-      "text": "# О чём будем говорить\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Терминология без лишнего</strong> — ИИ, модели, инструменты и агенты</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Два типа алгоритмов</strong> — традиционный код vs машинное обучение</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Кейс: цена квартиры</strong> — почему if/else здесь не работает</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>4. Демо на yolo.sekachev.ee</strong> — вероятность на живом видео</div></div>"
+      "text": "# О чём будем говорить\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Терминология без путаницы</strong> — нейросеть, модель, инструмент, агент, мультиагенты</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Два типа алгоритмов</strong> — традиционный код vs машинное обучение</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>3. Кейс: цена квартиры</strong> — почему if/else здесь не работает</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>4. Демо на yolo.sekachev.ee</strong> — вероятность на живом видео</div></div>"
     },
     {
       "id": "topic_1",
@@ -38,7 +38,7 @@
       "width": 860,
       "height": 580,
       "color": "2",
-      "text": "# ИИ — общий зонтик. Внутри 3 понятия\n\n**ИИ (AI)** — общее название всех механизмов, построенных на машинном обучении.\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>1. Модель</strong> — «заархивированные знания» (GPT, Claude, Gemini, YOLO); сама по себе «без рук»</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>2. Инструмент / приложение</strong> — программа вокруг модели (ChatGPT, NotebookLM, <code>yolo.sekachev.ee</code>)</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>3. Агент</strong> — модель + цель + инструменты (файлы, API, БД) + цикл действий до результата</div></div>"
+      "text": "# ИИ, нейросеть и модель\n\n**ИИ (AI)** — общее понятие для всех механизмов на базе машинного обучения.\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>1. Нейросеть</strong> — это <em>архитектура</em> (устройство) для моделей ML, а не готовый сервис («нейроночка»)</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:12px;\"><strong>2. Модель</strong> — «заархивированные знания» (архитектура + веса: GPT, Claude, YOLO); сама по себе «без рук»</div></div>"
     },
     {
       "id": "topic_1_child_02",
@@ -48,7 +48,17 @@
       "width": 860,
       "height": 580,
       "color": "2",
-      "text": "# Простая аналогия: автомобиль\n\n```text\nМодель     = Двигатель   (знания и мощь, но без руля)\nИнструмент = Автомобиль  (интерфейс: ChatGPT, Claude.ai)\nАгент      = Автопилот   (сам строит путь и доезжает)\n```\n\n<details><summary>Вопрос группе: ChatGPT — это модель, инструмент или агент?</summary><p style=\"margin-top:8px;color:#6ee7b7;\">ChatGPT — это <strong>инструмент (приложение)</strong>. Внутри работает <strong>модель</strong> GPT. Когда он сам ищет в сети, запускает код и проверяет результат в цикле — он действует как <strong>агент</strong>.</p></details>"
+      "text": "# Инструмент, агент и мультиагенты\n\n<div style=\"display:flex;flex-direction:column;gap:10px;margin-top:8px;\"><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>3. Инструмент / приложение</strong> — интерфейс вокруг модели (ChatGPT, NotebookLM, <code>yolo.sekachev.ee</code>)</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>4. Агент</strong> — модель + цель + инструменты (файлы, API, БД) + цикл действий до результата</div><div style=\"background:#1d2233;border:1px solid #384160;border-radius:10px;padding:11px;\"><strong>5. Мультиагентная система</strong> — команда агентов с ролями и координацией (например, <code>OpenDevin</code>, <code>OpenClaw</code>, <code>Hermes</code>)</div></div>"
+    },
+    {
+      "id": "topic_1_child_03",
+      "type": "text",
+      "x": 3280,
+      "y": 1310,
+      "width": 860,
+      "height": 580,
+      "color": "2",
+      "text": "# Простая аналогия: транспорт\n\n```text\nНейросеть    = Схема мотора          (архитектура)\nМодель       = Сам двигатель         (знания и веса)\nИнструмент   = Автомобиль            (ChatGPT, Claude)\nАгент        = Автопилот             (доезжает сам)\nМультиагенты = Автопарк + диспетчер  (команда агентов)\n```\n\n<details><summary>Вопрос группе: когда говорят «я сделал нейроночку» — что обычно сделали?</summary><p style=\"margin-top:8px;color:#6ee7b7;\">Почти никогда — саму нейросеть или модель с нуля. Обычно собрали <strong>инструмент, бота или агента</strong> поверх готовой модели.</p></details>"
     },
     {
       "id": "topic_2",
@@ -127,7 +137,7 @@
       "width": 860,
       "height": 480,
       "color": "5",
-      "text": "# Ключевые takeaways · Часть 2\n\n- **3 разных слоя:** модель *(знания)* ≠ инструмент *(интерфейс)* ≠ агент *(исполнитель)*.\n- **Детерминированный код** отвечает за надёжность, расчёты, права и БД.\n- **Вероятностный ИИ** берёт нечёткие данные: тексты, изображения, прогнозы.\n- **Дальше (Часть 3):** как модели машинного обучения устроены «под капотом»."
+      "text": "# Ключевые takeaways · Часть 2\n\n- **Не валим всё в «нейроночку»:** нейросеть *(архитектура)* ≠ модель *(знания)* ≠ инструмент ≠ агент ≠ мультиагенты.\n- **Детерминированный код** отвечает за надёжность, расчёты, права и БД.\n- **Вероятностный ИИ** берёт нечёткие данные: тексты, изображения, прогнозы.\n- **Дальше (Часть 3):** как модели машинного обучения устроены «под капотом»."
     }
   ],
   "edges": [
@@ -138,6 +148,7 @@
     { "id": "e05", "fromNode": "topic_3", "fromSide": "bottom", "toNode": "end", "toSide": "top", "toEnd": "arrow" },
     { "id": "e06", "fromNode": "topic_1", "fromSide": "right", "toNode": "topic_1_child_01", "toSide": "left", "toEnd": "arrow" },
     { "id": "e07", "fromNode": "topic_1_child_01", "fromSide": "right", "toNode": "topic_1_child_02", "toSide": "left", "toEnd": "arrow" },
+    { "id": "e07b", "fromNode": "topic_1_child_02", "fromSide": "right", "toNode": "topic_1_child_03", "toSide": "left", "toEnd": "arrow" },
     { "id": "e08", "fromNode": "topic_2", "fromSide": "right", "toNode": "topic_2_child_01", "toSide": "left", "toEnd": "arrow" },
     { "id": "e09", "fromNode": "topic_2_child_01", "fromSide": "right", "toNode": "topic_2_child_02", "toSide": "left", "toEnd": "arrow" },
     { "id": "e11", "fromNode": "topic_3", "fromSide": "right", "toNode": "topic_3_child_01", "toSide": "left", "toEnd": "arrow" },
