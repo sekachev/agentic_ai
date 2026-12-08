@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Линейная регрессия · Цена квартиры</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #11131a;
+      --panel: #191c27;
+      --border: #34394f;
+      --text: #f1f5f9;
+      --muted: #a4afc2;
+      --purple: #c4a4fd;
+      --cyan: #62e5f8;
+      --amber: #ffca67;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; background: var(--background); color: var(--text); font: 16px/1.45 system-ui, sans-serif; }
+    main { max-width: 1440px; margin: auto; }
+    h1 { margin: 0; font-size: clamp(24px, 3vw, 36px); }
+    header p { margin: 4px 0 16px; }
+    h2 { font-size: 17px; margin: 0 0 10px; }
+    p { margin: 8px 0; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(305px, 350px); align-items: start; gap: 12px; }
+    .card { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+    .stack { display: grid; gap: 12px; }
+    .muted, small { color: var(--muted); }
+    .mono, output, dd { font-variant-numeric: tabular-nums; }
+    .formula { font-size: clamp(17px, 2vw, 24px); color: var(--cyan); font-weight: 700; }
+    .chart { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart text { fill: var(--muted); font: 17px system-ui, sans-serif; }
+    .chart .axis-title { fill: var(--text); font-weight: 600; }
+    .chart .grid { stroke: #363b53; stroke-width: 1; }
+    #errors { stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    #regression { stroke: var(--cyan); stroke-width: 3.5; }
+    #errors line { opacity: .28; }
+    #sales { fill: var(--purple); stroke: var(--background); stroke-width: 1.5; }
+    #sales circle { cursor: pointer; }
+    #sales .selected { fill: var(--amber); stroke: var(--text); stroke-width: 2; r: 8px; }
+    #errors .selected { stroke: #fff1bd; stroke-width: 4; stroke-dasharray: none; opacity: 1; }
+    .chart-bar input { accent-color: var(--amber); }
+    #prediction-marker { fill: var(--cyan); stroke: var(--background); stroke-width: 2; }
+    .chart-bar, .key, .actions, .control-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .chart-bar, .control-label { justify-content: space-between; }
+    .key span::before { content: ''; display: inline-block; vertical-align: middle; width: 13px; margin-right: 5px; background: var(--color); height: 3px; }
+    .key .points::before { width: 8px; height: 8px; border-radius: 50%; }
+    .chart-bar, label small { font-size: 14px; }
+    .control + .control { margin-top: 12px; }
+    input[type="range"] { display: block; width: 100%; accent-color: var(--purple); margin: 8px 0 3px; }
+    input[type="checkbox"] { accent-color: var(--purple); }
+    input[type="number"] { width: 78px; border: 1px solid var(--border); border-radius: 6px; padding: 6px; font: inherit; }
+    button { font: inherit; color: var(--text); background: #2b3146; border: 1px solid #525b77; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    button.primary { background: #59429b; border-color: #9c7ce7; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 4px; }
+    .metrics div { padding: 8px; border-radius: 8px; background: var(--background); }
+    dt { color: var(--muted); font-size: 13px; }
+    dd { margin: 2px 0 0; font-size: clamp(14px, 2vw, 20px); font-weight: 650; }
+    #progress { color: var(--cyan); }
+    [hidden] { display: none !important; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    nav a { border: 1px solid var(--border); border-radius: 8px; color: var(--muted); padding: 5px 12px; text-decoration: none; }
+    nav a[aria-current="page"] { border-color: var(--purple); color: var(--text); background: #32274e; }
+    .loss-card h2 { margin-bottom: 4px; }
+    #training-formula { font-size: 16px; }
+    #training-panel .actions { gap: 6px; }
+    @media (min-width: 851px) and (max-height: 760px) {
+      #training-panel { gap: 8px; }
+      #training-panel .card { padding: 10px 12px; }
+      #training-panel p { margin: 4px 0; }
+      .loss-chart { max-height: 190px; }
+    }
+    .loss-chart text { font-size: 15px; }
+    #loss-line { fill: none; stroke: var(--cyan); stroke-width: 2; }
+    #loss-points { fill: var(--cyan); }
+    #loss-origin { fill: var(--amber); stroke: var(--background); stroke-width: 1.5; }
+    @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) {
+      body { padding: 8px; }
+      .card { padding: 10px; }
+      .chart text { font-size: 30px; }
+      .chart .axis-title { font-size: 26px; }
+      .chart .minor-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Линейная регрессия · Цена квартиры</h1>
+    <p id="page-description" class="muted"></p>
+  </header>
+  <nav aria-label="Страницы стенда">
+    <a id="manual-link" href="#manual">1. Ручной подбор</a>
+    <a id="training-link" href="#training">2. Обучение</a>
+  </nav>
+  <div class="layout">
+    <section class="card" aria-label="График и ошибки">
+      <div class="chart-bar">
+        <div class="key">
+          <span class="points" style="--color:var(--purple)">Сделки</span>
+          <span style="--color:var(--cyan)">Прогноз модели</span>
+        </div>
+        <label><input id="show-errors" type="checkbox" checked> Показать отрезки ошибок</label>
+      </div>
+      <svg class="chart" viewBox="0 0 880 450" role="group" aria-labelledby="chart-title chart-desc">
+        <title id="chart-title">Площади и цены синтетических сделок</title>
+        <desc id="chart-desc">Точки — цены сделок. Прямая — прогноз при текущих параметрах. Вертикальные отрезки показывают разницу между ценой сделки и прогнозом.</desc>
+        <defs><clipPath id="plot-clip"><rect x="70" y="34" width="780" height="355"></rect></clipPath></defs>
+        <g id="axes"></g>
+        <g clip-path="url(#plot-clip)">
+          <g id="errors"></g>
+          <line id="regression"></line>
+          <g id="sales"></g>
+          <path id="prediction-marker" visibility="hidden"></path>
+        </g>
+        <text class="axis-title" x="70" y="24">Цена, тыс. €</text>
+        <text class="axis-title" x="850" y="445" text-anchor="end">Площадь, м²</text>
+      </svg>
+      <p id="sale-detail" class="muted" aria-live="polite"></p>
+      <dl class="metrics">
+        <div><dt>MSE · средний квадрат ошибки</dt><dd id="mse"></dd></div>
+        <div><dt>RMSE · корень из MSE</dt><dd id="rmse"></dd></div>
+        <div><dt>MAE · средняя абсолютная ошибка</dt><dd id="mae"></dd></div>
+      </dl>
+      <small>1 (тыс. €)² = 1 000 000 €².</small>
+    </section>
+    <div class="stack" id="manual-panel">
+      <section class="card">
+        <h2>Параметры прямой</h2>
+        <p id="formula" class="formula mono"></p>
+        <div class="control">
+          <div class="control-label"><label for="weight">Наклон <i>w</i> · прибавка за 1 м²</label><output id="weight-value" for="weight"></output></div>
+          <input id="weight" type="range" min="500" max="4000" step="any" value="1600">
+        </div>
+        <div class="control">
+          <div class="control-label"><label for="intercept">Свободный член <i>b</i> · сдвиг всей прямой</label><output id="intercept-value" for="intercept"></output></div>
+          <input id="intercept" type="range" min="-60000" max="120000" step="any" value="-10000">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Прогноз для новой квартиры</h2>
+        <div class="control-label">
+          <label for="area">Площадь, м²</label>
+          <input type="number" id="area" min="30" max="120" step="any" value="73" required>
+        </div>
+        <p><output id="new-prediction" for="area weight intercept"></output></p>
+        <small>Прогноз по текущим параметрам. Новая площадь не добавляется в набор сделок.</small>
+      </section>
+    </div>
+    <div class="stack" id="training-panel" hidden>
+      <section class="card">
+        <h2>Обучение</h2>
+        <p class="muted">Градиентный спуск меняет оба параметра, чтобы снизить MSE.</p>
+        <div class="actions">
+          <button type="button" class="primary" id="step">Один шаг</button>
+          <button type="button" id="play">Запустить</button>
+          <button type="button" id="reset">Сбросить</button>
+        </div>
+        <p id="training-formula" class="formula mono"></p>
+        <p id="progress"></p>
+        <small id="status" role="status"></small>
+      </section>
+
+      <section class="card loss-card">
+        <h2>Как меняется ошибка</h2>
+        <svg class="chart loss-chart" viewBox="0 0 330 225" role="img" aria-labelledby="loss-title loss-desc">
+          <title id="loss-title">Средняя квадратичная ошибка по шагам обучения</title>
+          <desc id="loss-desc">Жёлтая точка — MSE до обучения. Голубые точки — MSE после каждого выполненного шага.</desc>
+          <g id="loss-axes"></g>
+          <polyline id="loss-line"></polyline>
+          <g id="loss-points"></g>
+          <circle id="loss-origin" r="5"></circle>
+          <text x="54" y="16">MSE, (тыс. €)²</text>
+          <text x="318" y="218" text-anchor="end">Шаг обучения</text>
+        </svg>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+  const integer = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+  const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+  // Фиксированный seed даёт один и тот же набор на обеих страницах и после перезагрузки.
+  let priceSeed = 92417;
+  function sample() {
+    priceSeed = (1664525 * priceSeed + 1013904223) >>> 0;
+    return priceSeed / 2 ** 32;
+  }
+
+  // Площадь в м² и синтетическая цена сделки в тысячах евро.
+  const sales = Array.from({ length: 120 }, (_, index) => {
+    const area = 31 + (index * 37) % 89;
+    const spread = 35 + area * 0.18;
+    const noise = (sample() + sample() - 1) * spread;
+    return [area, Math.round(34 + area * 2.03 + noise)];
+  });
+  const minSalePrice = Math.min(...sales.map(([, price]) => price));
+  const maxSalePrice = Math.max(...sales.map(([, price]) => price));
+  const plot = { left: 70, top: 34, width: 780, height: 355, minArea: 30, maxArea: 120, minPrice: 0, maxPrice: 350 };
+  const px = area => plot.left + plot.width * (area - plot.minArea) / (plot.maxArea - plot.minArea);
+  const py = price => plot.top + plot.height * (plot.maxPrice - price) / (plot.maxPrice - plot.minPrice);
+  const weightControl = byId('weight');
+  const interceptControl = byId('intercept');
+  const areaControl = byId('area');
+  // Стандартизация площади делает наклон и свободный член сопоставимыми для одного шага.
+  const center = mean(sales.map(([area]) => area));
+  const scale = Math.sqrt(mean(sales.map(([area]) => (area - center) ** 2)));
+  const normalizedSales = sales.map(([area, price]) => [(area - center) / scale, price]);
+  const learningRate = 0.13;
+  const manual = { weight: weightControl.valueAsNumber, intercept: interceptControl.valueAsNumber };
+  let experience = null;
+  let page = 'manual';
+  let timer = null;
+  let selectedSale = 9;
+  let focusedSale = selectedSale;
+  const activeModel = () => page === 'training' ? experience : manual;
+  const predict = area => {
+    const { weight, intercept } = activeModel();
+    return (weight * area + intercept) / 1000;
+  };
+
+  function svg(tag, attributes, text = '') {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  function lineAttributes(x1, y1, x2, y2) {
+    return { x1, y1, x2, y2 };
+  }
+
+  const saleMarks = sales.map(([area, price], index) => {
+    const label = area + ' м² · ' + integer.format(price * 1000) + ' €';
+    const dot = svg('circle', {
+      cx: px(area), cy: py(price), r: 4.5, tabindex: index === focusedSale ? '0' : '-1',
+      role: 'button', 'aria-label': 'Выделить сделку: ' + label, 'aria-pressed': 'false'
+    });
+    dot.append(svg('title', {}, label));
+    byId('sales').append(dot);
+    const line = svg('line', {});
+    byId('errors').append(line);
+    dot.addEventListener('click', () => {
+      focusSale(index);
+      selectSale(index);
+    });
+    dot.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectSale(index);
+      }
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        const offset = event.key === 'ArrowLeft' ? -1 : 1;
+        focusSale((index + offset + sales.length) % sales.length);
+      }
+    });
+    return { dot, line };
+  });
+
+  function focusSale(index) {
+    saleMarks[focusedSale].dot.setAttribute('tabindex', '-1');
+    focusedSale = index;
+    saleMarks[index].dot.setAttribute('tabindex', '0');
+    saleMarks[index].dot.focus({ preventScroll: true });
+  }
+
+  function selectSale(index) {
+    selectedSale = selectedSale === index ? null : index;
+    renderSelectedSale();
+  }
+
+  function renderSelectedSale() {
+    saleMarks.forEach(({ dot, line }, index) => {
+      const active = selectedSale === index;
+      dot.classList.toggle('selected', active);
+      dot.setAttribute('aria-pressed', String(active));
+      line.classList.toggle('selected', active);
+    });
+    if (selectedSale === null) {
+      byId('sale-detail').textContent = 'Выберите точку, чтобы выделить ошибку по сделке.';
+      return;
+    }
+    const [area, salePrice] = sales[selectedSale];
+    const forecast = predict(area);
+    byId('sale-detail').textContent = area + ' м² · Сделка ' + integer.format(salePrice * 1000)
+      + ' € · Прогноз ' + integer.format(forecast * 1000)
+      + ' € · Абсолютная ошибка ' + integer.format(Math.abs(forecast - salePrice) * 1000) + ' €';
+  }
+
+  const axes = byId('axes');
+  let drawnMinPrice;
+  let drawnMaxPrice;
+  function renderAxes() {
+    const first = predict(plot.minArea);
+    const last = predict(plot.maxArea);
+    plot.minPrice = Math.min(0, 50 * Math.floor((Math.min(first, minSalePrice) - 4) / 50));
+    plot.maxPrice = Math.max(350, 50 * Math.ceil((Math.max(last, maxSalePrice) + 4) / 50));
+    if (drawnMinPrice === plot.minPrice && drawnMaxPrice === plot.maxPrice) return;
+    drawnMinPrice = plot.minPrice;
+    drawnMaxPrice = plot.maxPrice;
+    axes.replaceChildren();
+    for (let price = plot.minPrice; price <= plot.maxPrice; price += 50) {
+      const y = py(price);
+      axes.append(svg('line', { ...lineAttributes(px(30), y, px(120), y), class: 'grid' }));
+      axes.append(svg('text', { x: 60, y: y + 6, 'text-anchor': 'end',
+        class: price % 100 ? 'minor-label' : '' }, String(price)));
+    }
+    for (let area = plot.minArea; area <= plot.maxArea; area += 10) {
+      const x = px(area);
+      axes.append(svg('line', { ...lineAttributes(x, py(plot.minPrice), x, py(plot.maxPrice)), class: 'grid' }));
+      axes.append(svg('text', { x, y: 418, 'text-anchor': 'middle',
+        class: area % 20 ? 'minor-label' : '' }, String(area)));
+    }
+  }
+
+  function setLine(element, coordinates) {
+    for (const [name, value] of Object.entries(coordinates)) element.setAttribute(name, value);
+  }
+
+  const squareLoss = residuals => mean(residuals.map(error => error ** 2));
+
+  function modelLoss(model) {
+    return squareLoss(sales.map(([area, price]) => (model.weight * area + model.intercept) / 1000 - price));
+  }
+
+  function newExperience() {
+    return { ...manual, losses: [modelLoss(manual)] };
+  }
+
+  function renderLossChart(losses) {
+    const lastStep = losses.length - 1;
+    const maxStep = Math.max(10, Math.ceil(lastStep / 10) * 10);
+    const minimumInterval = losses[0] / 4;
+    const magnitude = 10 ** Math.floor(Math.log10(minimumInterval));
+    const interval = [1, 2, 5, 10].find(base => base * magnitude >= minimumInterval) * magnitude;
+    const x = step => 54 + 264 * step / maxStep;
+    const y = loss => 178 - 151 * loss / (4 * interval);
+    const axes = byId('loss-axes');
+    axes.replaceChildren();
+    for (let tick = 0; tick <= 4; tick += 1) {
+      const loss = tick * interval;
+      axes.append(svg('line', { ...lineAttributes(x(0), y(loss), x(maxStep), y(loss)), class: 'grid' }));
+      axes.append(svg('text', { x: 49, y: y(loss) + 5, 'text-anchor': 'end' }, number.format(loss)));
+    }
+    const stepInterval = maxStep % 4 === 0 ? maxStep / 4 : maxStep / 5;
+    for (let step = 0; step <= maxStep; step += stepInterval) {
+      axes.append(svg('text', { x: x(step), y: 198, 'text-anchor': 'middle' }, String(step)));
+    }
+    byId('loss-line').setAttribute('points', losses.map((loss, step) => x(step) + ',' + y(loss)).join(' '));
+    byId('loss-origin').setAttribute('cx', x(0));
+    byId('loss-origin').setAttribute('cy', y(losses[0]));
+    byId('loss-points').replaceChildren(...losses.slice(1).map((loss, index) => {
+      const dot = svg('circle', { cx: x(index + 1), cy: y(loss), r: 2.5 });
+      dot.append(svg('title', {}, 'Шаг ' + (index + 1) + ' · ' + number.format(loss) + ' (тыс. €)²'));
+      return dot;
+    }));
+  }
+
+  function render() {
+    const { weight, intercept } = activeModel();
+    weightControl.value = manual.weight;
+    interceptControl.value = manual.intercept;
+    byId('weight-value').textContent = number.format(manual.weight) + ' €/м²';
+    byId('intercept-value').textContent = number.format(manual.intercept) + ' €';
+    weightControl.setAttribute('aria-valuetext', byId('weight-value').textContent);
+    interceptControl.setAttribute('aria-valuetext', byId('intercept-value').textContent);
+    const formula = 'ŷ = ' + number.format(weight) + ' × площадь '
+      + (intercept < 0 ? '− ' : '+ ') + number.format(Math.abs(intercept)) + ' €';
+    if (page === 'manual') {
+      byId('formula').textContent = formula;
+    } else {
+      byId('training-formula').textContent = 'w = ' + number.format(weight) + ' €/м² · b = '
+        + number.format(intercept) + ' €';
+    }
+    const residuals = sales.map(([area, price]) => predict(area) - price);
+    const loss = squareLoss(residuals);
+    byId('mse').textContent = number.format(loss) + ' (тыс. €)²';
+    byId('rmse').textContent = integer.format(Math.sqrt(loss) * 1000) + ' €';
+    byId('mae').textContent = integer.format(mean(residuals.map(Math.abs)) * 1000) + ' €';
+    if (page === 'training') {
+      const { losses } = experience;
+      const start = number.format(losses[0]);
+      byId('progress').textContent = losses.length === 1 ? 'Шаг 0 · MSE ' + start + ' (тыс. €)²'
+        : 'Шаг ' + (losses.length - 1) + ' · MSE ' + start + ' → ' + number.format(loss) + ' (тыс. €)²';
+      renderLossChart(losses);
+    }
+    renderAxes();
+    setLine(byId('regression'), lineAttributes(px(30), py(predict(30)), px(120), py(predict(120))));
+    sales.forEach(([area, price], index) => {
+      saleMarks[index].dot.setAttribute('cy', py(price));
+      setLine(saleMarks[index].line, lineAttributes(px(area), py(price), px(area), py(predict(area))));
+    });
+    renderSelectedSale();
+    renderPrediction();
+  }
+
+  function renderPrediction() {
+    const area = areaControl.valueAsNumber;
+    const valid = areaControl.validity.valid;
+    const marker = byId('prediction-marker');
+    const price = valid ? predict(area) : NaN;
+    byId('new-prediction').textContent = valid
+      ? 'Прогноз: ' + integer.format(price * 1000) + ' €'
+      : 'Введите площадь от 30 до 120 м².';
+    const visible = page === 'manual' && valid && price >= plot.minPrice && price <= plot.maxPrice;
+    marker.setAttribute('visibility', visible ? 'visible' : 'hidden');
+    if (visible) {
+      const x = px(area);
+      const y = py(price);
+      marker.setAttribute('d', 'M ' + x + ' ' + (y - 8) + ' l 8 8 -8 8 -8 -8 z');
+    }
+  }
+
+  function trainStep() {
+    const standardizedWeight = experience.weight * scale / 1000;
+    const standardizedIntercept = predict(center);
+    const residuals = normalizedSales.map(([area, price]) => standardizedWeight * area + standardizedIntercept - price);
+    const loss = squareLoss(residuals);
+    const nextWeight = standardizedWeight - learningRate * 2 * mean(residuals.map((error, index) => error * normalizedSales[index][0]));
+    const nextIntercept = standardizedIntercept - learningRate * 2 * mean(residuals);
+    const nextLoss = squareLoss(normalizedSales.map(([area, price]) => nextWeight * area + nextIntercept - price));
+    if (loss - nextLoss < 0.000001) {
+      stop();
+      byId('status').textContent = 'MSE почти перестала меняться.';
+      return;
+    }
+    experience.weight = nextWeight * 1000 / scale;
+    experience.intercept = nextIntercept * 1000 - experience.weight * center;
+    experience.losses.push(modelLoss(experience));
+    render();
+  }
+
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    byId('play').textContent = 'Запустить';
+    byId('step').disabled = false;
+  }
+
+  function navigate() {
+    const nextPage = location.hash === '#training' ? 'training' : 'manual';
+    if (nextPage !== page && timer !== null) {
+      stop();
+      byId('status').textContent = 'Пауза.';
+    }
+    page = nextPage;
+    if (page === 'training' && experience === null) {
+      experience = newExperience();
+      byId('status').textContent = '';
+    }
+    for (const id of ['manual', 'training']) {
+      byId(id + '-panel').hidden = page !== id;
+      byId(id + '-link').setAttribute('aria-current', page === id ? 'page' : 'false');
+    }
+    byId('page-description').textContent = page === 'manual'
+      ? 'Подберите наклон и свободный член на ' + sales.length + ' синтетических сделках.'
+      : 'Проследите, как градиентный спуск меняет прямую и уменьшает MSE на тех же сделках.';
+    render();
+  }
+
+  weightControl.addEventListener('input', () => {
+    manual.weight = weightControl.valueAsNumber;
+    experience = null;
+    render();
+  });
+  interceptControl.addEventListener('input', () => {
+    manual.intercept = interceptControl.valueAsNumber;
+    experience = null;
+    render();
+  });
+  areaControl.addEventListener('input', renderPrediction);
+  byId('show-errors').addEventListener('change', event => {
+    byId('errors').setAttribute('visibility', event.target.checked ? 'visible' : 'hidden');
+  });
+  byId('step').addEventListener('click', trainStep);
+  byId('play').addEventListener('click', () => {
+    if (timer !== null) {
+      stop();
+      byId('status').textContent = 'Пауза.';
+      return;
+    }
+    byId('status').textContent = 'Обучение запущено.';
+    byId('play').textContent = 'Пауза';
+    byId('step').disabled = true;
+    timer = setInterval(trainStep, 280);
+  });
+  byId('reset').addEventListener('click', () => {
+    stop();
+    experience = newExperience();
+    byId('status').textContent = '';
+    render();
+  });
+  window.addEventListener('hashchange', () => {
+    navigate();
+    window.scrollTo(0, 0);
+  });
+  navigate();
+</script>
+</body>
+</html>
